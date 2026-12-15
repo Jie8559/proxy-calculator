@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>代購計算工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f6f5; --card:#ffffff; --ink:#17211e; --muted:#5f6f6a;
+--line:#dde5e1; --teal:#0d6e5f; --teal-soft:#e3f0ec;
+--amber:#b96f10; --amber-soft:#fbf0dd; --danger:#b3372a; --danger-soft:#fbe9e6;
+--input-bg:#fbfcfb; --shadow:0 10px 30px rgba(16,42,36,.08);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#101614; --card:#1a211e; --ink:#edf3f0; --muted:#a3b3ad;
+--line:#2c3833; --teal:#35b39c; --teal-soft:#1d2f2a;
+--amber:#e8a54b; --amber-soft:#33281a; --danger:#e07a6d; --danger-soft:#38211d;
+--input-bg:#141a17; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+line-height:1.55;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+header.top{margin:6px 2px 18px}
+header.top h1{font-family:"Noto Serif TC",serif;font-size:clamp(26px,5vw,36px);margin:0 0 4px;letter-spacing:.02em}
+header.top p{margin:0;color:var(--muted);font-size:14.5px;max-width:660px}
+.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:880px){
+.layout{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.result-col{position:sticky;top:16px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 2px;display:flex;align-items:center;gap:9px}
+.step{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+@media (prefers-color-scheme: dark){.step{color:#0c1714}}
+.card-sub{color:var(--muted);font-size:13px;margin:0 0 14px 33px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid>.full{grid-column:1/-1}
+label.field{display:block;font-size:13.5px;font-weight:500}
+.field-hint{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.input-row{display:flex;align-items:stretch;gap:8px;margin-top:6px}
+input[type="number"],input[type="text"],select{
+width:100%;min-height:44px;padding:9px 12px;font:inherit;font-size:16px;
+color:var(--ink);background:var(--input-bg);border:1.5px solid var(--line);
+border-radius:10px;outline:none;appearance:none;
+}
+select{
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.unit{flex:none;display:flex;align-items:center;padding:0 4px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.subtotal{margin-top:14px;background:var(--teal-soft);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
+.subtotal b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 10px;font:inherit;font-size:14.5px;font-weight:500;border:1.5px solid var(--line);border-radius:10px;background:var(--input-bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#0c1714}}
+.warn{display:none;margin-top:10px;background:var(--amber-soft);color:var(--ink);border-radius:10px;padding:9px 13px;font-size:13.5px}
+.warn.show{display:block}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.t-label{font-size:14.5px;font-weight:500}
+.t-hint{color:var(--muted);font-size:12.5px}
+input.switch{
+appearance:none;-webkit-appearance:none;flex:none;width:52px;height:36px;margin:0;
+border-radius:999px;background:var(--line);cursor:pointer;position:relative;
+border:none;outline:none;padding:0;
+}
+input.switch::after{
+content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;
+background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+input.switch:checked{background:var(--teal)}
+input.switch:checked::after{left:20px}
+input.switch:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.price-input{font-size:20px!important;font-weight:700}
+.result-card{border-color:var(--teal);border-width:1.5px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:var(--input-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-value{font-size:clamp(24px,6vw,32px);font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat-sub{color:var(--muted);font-size:12.5px}
+.stat-profit{grid-column:1/-1;background:var(--teal-soft);border-color:var(--teal)}
+.stat-profit>.stat-value{color:var(--teal);font-size:clamp(32px,8vw,44px)}
+.stat-profit.negative{background:var(--danger-soft);border-color:var(--danger)}
+.stat-profit.negative>.stat-value{color:var(--danger)}
+table.breakdown{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+table.breakdown td{padding:8px 2px;border-top:1px solid var(--line);vertical-align:top}
+td.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+tr.total-row td{border-top:2px solid var(--ink);font-weight:700}
+tr.profit-row td{color:var(--teal);font-weight:700}
+tr.loss-row td{color:var(--danger);font-weight:700}
+.row-note{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.err{display:none;margin-top:12px;background:var(--danger-soft);color:var(--danger);border-radius:10px;padding:10px 13px;font-size:14px;font-weight:500}
+.err.show{display:block}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:48px;padding:10px 18px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;cursor:pointer;border:1.5px solid var(--teal)}
+.btn-primary{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn-primary{color:#0c1714}}
+.btn-ghost{background:transparent;color:var(--teal)}
+.btn:active{transform:translateY(1px)}
+.step-amber{background:var(--amber)}
+.wholesale-box{margin-top:18px;background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:12px;padding:14px}
+.wholesale-box h3{margin:0 0 4px;font-size:15px}
+.wholesale-hint{color:var(--muted);font-size:13.5px;margin:0}
+.wholesale-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.wholesale-stats .stat{background:var(--card)}
+.wholesale-profit{grid-column:1/-1}
+.wholesale-profit>.stat-value{color:var(--amber);font-size:clamp(28px,7vw,38px)}
+.wholesale-profit.negative>.stat-value{color:var(--danger)}
+table.breakdown.ws-table{margin-top:8px}
+table.breakdown.ws-table td{border-top-color:rgba(128,128,128,.25)}
+.ws-summary{margin-top:14px;background:var(--amber-soft);border-radius:10px;padding:4px 14px}
+.ws-summary .ws-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:14px}
+.ws-summary .ws-row+.ws-row{border-top:1px solid rgba(128,128,128,.25)}
+.ws-summary .ws-row b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ws-summary .ws-ship-row b{color:var(--amber);font-size:19px}
+.ws-summary .ws-payable-row{font-weight:700}
+.ws-summary .ws-payable-row b{font-size:20px}
+footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>代購計算工具</h1>
+<p>售價由你自己定。填廠商給的外幣價格、依幣別打現在匯率（廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費，再把國內運費和 LINE Pay 手續費都算進去，馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；要算給批發客的話，第 5 步再填批發數量和每件批發價，批發淨利會一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
+</header>
+
+<div class="layout">
+<div class="input-col">
+
+<section class="card" aria-labelledby="h-goods">
+<h2 id="h-goods"><span class="step">1</span>商品（廠商給的價格）</h2>
+<p class="card-sub">外幣單價照廠商給的填，匯率依幣別打現在匯率；廠商有加成的話，倍率照廠商給的填。</p>
+<div class="grid">
+<label class="field full">商品名稱（選填，複製結果時會帶上）
+<span class="input-row"><input type="text" id="name" placeholder="例：MK 短夾" autocomplete="off"></span>
+</label>
+<label class="field">幣別
+<span class="input-row">
+<select id="currency">
+<option value="USD">USD 美金</option>
+<option value="JPY">JPY 日圓</option>
+<option value="KRW" selected>KRW 韓元</option>
+<option value="CNY">CNY 人民幣</option>
+<option value="EUR">EUR 歐元</option>
+<option value="HKD">HKD 港幣</option>
+<option value="GBP">GBP 英鎊</option>
+<option value="AUD">AUD 澳幣</option>
+<option value="其他">其他外幣</option>
+</select>
+</span>
+</label>
+<label class="field">數量
+<span class="input-row"><input type="number" id="qty" value="1" min="1" step="1" inputmode="numeric"><span class="unit">件</span></span>
+</label>
+<label class="field">外幣單價
+<span class="input-row"><input type="number" id="foreignPrice" value="50000" min="0" step="any" inputmode="decimal"><span class="unit" id="curUnit">KRW</span></span>
+</label>
+<label class="field">廠商加成倍率
+<span class="field-hint">照廠商給的倍率自由填，例如 1.05、1.08、1.1、1.2 都可以；沒加成就填 1</span>
+<span class="input-row"><input type="number" id="multiplier" value="1" min="0" step="any" inputmode="decimal" placeholder="照廠商給的填"><span class="unit">倍</span></span>
+</label>
+<label class="field full"><span id="rateLabel">匯率（1 台幣換多少韓元）</span>
+<span class="field-hint" id="rateHint">例：1 台幣 = 40 韓元，就填 40</span>
+<span class="input-row"><input type="number" id="rate" value="40" min="0" step="any" inputmode="decimal" placeholder="例：40"><span class="unit" id="rateUnit">KRW</span></span>
+</label>
+</div>
+<div class="subtotal"><span id="goodsSubtotalLabel">商品台幣成本</span><b id="goodsSubtotal">—</b></div>
+</section>
+
+<section class="card" aria-labelledby="h-intl">
+<h2 id="h-intl"><span class="step">2</span>國際運費（依重量）</h2>
+<p class="card-sub">每件重量 × 數量 × 每公斤運費。</p>
+<div class="seg" role="group" aria-label="國際運費算法">
+<button type="button" id="intlByWeight" aria-pressed="true">依重量計算</button>
+<button type="button" id="intlByTotal" aria-pressed="false">直接填總額</button>
+</div>
+<div class="grid" id="intlWeightFields" style="margin-top:14px">
+<label class="field">每件重量
+<span class="input-row">
+<input type="number" id="weight" value="0.8" min="0" step="any" inputmode="decimal">
+<select id="weightUnit" aria-label="重量單位" style="width:auto;flex:none">
+<option value="kg" selected>kg</option>
+<option value="g">g</option>
+</select>
+</span>
+</label>
+<label class="field">每公斤運費
+<span class="input-row"><input type="number" id="shipPerKg" value="350" min="0" step="any" inputmode="decimal"><span class="unit">NT$/kg</span></span>
+</label>
+</div>
+<div class="grid" id="intlTotalFields" style="margin-top:14px;display:none">
+<label class="field full">國際運費總額（這一單全部）
+<span class="input-row"><input type="number" id="intlTotal" value="" min="0" step="any" inputmode="decimal" placeholder="例：280"><span class="unit">NT$</span></span>
+</label>
+</div>
+<div class="subtotal"><span id="intlSubtotalLabel">國際運費</span><b id="intlSubtotal">—</b></div>
+</section>
+
+<section class="card" aria-labelledby="h-domestic">
+<h2 id="h-domestic"><span class="step">3</span>國內運費與 LINE Pay</h2>
+<p class="card-sub">國內運費算這一單一次，不乘數量。宅配最少以 NT$120 計算。</p>
+<div class="seg" role="group" aria-label="配送方式" id="deliverySeg">
+<button type="button" data-mode="home" aria-pressed="true">宅配</button>
+<button type="button" data-mode="store" aria-pressed="false">7-11 店到店</button>
+<button type="button" data-mode="free" aria-pressed="false">免運／自取</button>
+<button type="button" data-mode="custom" aria-pressed="false">自訂</button>
+</div>
+<div class="grid" style="margin-top:14px">
+<label class="field">國內運費
+<span class="input-row"><input type="number" id="domesticFee" value="120" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
+</label>
+<label class="field">LINE Pay 手續費
+<span class="input-row"><input type="number" id="linepayPct" value="2.31" min="0" step="any" inputmode="decimal"><span class="unit">%（佔售價）</span></span>
+</label>
+</div>
+<div class="warn" id="homeWarn">宅配運費最少 NT$120，你填的金額低於 120，計算時已自動以 NT$120 計。</div>
+<div class="toggle-row">
+<div>
+<div class="t-label">把 LINE Pay 手續費算進成本</div>
+<div class="t-hint">關閉時不扣手續費（例如收現金／轉帳）</div>
+</div>
+<input type="checkbox" class="switch" id="linepayOn" checked aria-label="把 LINE Pay 手續費算進成本">
+</div>
+</section>
+
+<section class="card" aria-labelledby="h-price">
+<h2 id="h-price"><span class="step">4</span>你的售價（一般客人）</h2>
+<p class="card-sub">填你自己定的售價（含國內運費），工具只負責算淨利。</p>
+<div class="seg" role="group" aria-label="售價填法" id="priceModeSeg">
+<button type="button" data-mode="total" aria-pressed="true">這一單總價</button>
+<button type="button" data-mode="each" aria-pressed="false">每件售價</button>
+</div>
+<div class="grid" style="margin-top:14px">
+<label class="field full"><span id="priceFieldLabel">售價（這一單總價，含運費）</span>
+<span class="input-row"><input type="number" class="price-input" id="sellingPrice" value="2580" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
+</label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h-wholesale">
+<h2 id="h-wholesale"><span class="step step-amber">5</span>算給批發客（選填）</h2>
+<p class="card-sub">批發價由你自己定。商品和國際運費照上面算出的每件成本，乘批發數量；批發客一律 LINE Pay，手續費一定算進去（用第 3 步填的 %，就算上面的開關關掉也一樣）。運費金額直接填在下面，會顯示在批發總額那邊。</p>
+<div class="grid">
+<label class="field">批發數量
+<span class="input-row"><input type="number" id="wholesaleQty" value="3" min="1" step="1" inputmode="numeric"><span class="unit">件</span></span>
+</label>
+<label class="field">每件批發價
+<span class="input-row"><input type="number" class="price-input" id="wholesalePrice" value="1980" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
+</label>
+</div>
+<div class="seg" role="group" aria-label="批發運費算法" id="wholesaleShipSeg" style="margin-top:14px">
+<button type="button" data-mode="separate" aria-pressed="true">運費另計</button>
+<button type="button" data-mode="home" aria-pressed="false">含宅配運費</button>
+<button type="button" data-mode="store" aria-pressed="false">含 7-11 運費</button>
+</div>
+<div class="grid" id="wholesaleFeeFields" style="margin-top:14px">
+<label class="field full"><span id="wholesaleFeeLabel">批發國內運費（運費另計，批發客另外付）</span>
+<span class="field-hint" id="wholesaleFeeHint">這一單一次，不乘數量。宅配最少 NT$120，量大就照實際運費填；金額會顯示在下面批發總額旁，不扣你的淨利</span>
+<span class="input-row"><input type="number" id="wholesaleFee" value="120" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
+</label>
+</div>
+<div class="warn" id="wholesaleHomeWarn">宅配運費最少 NT$120，你填的金額低於 120，批發計算時已自動以 NT$120 計。</div>
+<div class="ws-summary" aria-label="批發總額與運費">
+<div class="ws-row"><span id="wholesaleSubtotalLabel">批發總額</span><b id="wholesaleSubtotal">—</b></div>
+<div class="ws-row ws-ship-row"><span id="wholesaleShipRowLabel">國內運費（運費另計，批發客另外付）</span><b id="wholesaleShipRowAmt">—</b></div>
+<div class="ws-row ws-payable-row"><span id="wholesalePayableLabel">批發客應付總額（批發總額＋運費）</span><b id="wholesalePayableAmt">—</b></div>
+</div>
+</section>
+</div>
+
+<div class="result-col">
+<section class="card result-card" aria-labelledby="h-result">
+<h2 id="h-result">這一單算出來</h2>
+<div class="err" id="errBox" role="alert"></div>
+<div class="result-grid">
+<div class="stat stat-profit" id="profitStat">
+<div class="stat-label">淨利</div>
+<div class="stat-value" id="profitValue">—</div>
+<div class="stat-sub" id="profitSub"></div>
+</div>
+<div class="stat">
+<div class="stat-label">總成本</div>
+<div class="stat-value" id="totalCostValue">—</div>
+<div class="stat-sub" id="totalCostSub"></div>
+</div>
+<div class="stat">
+<div class="stat-label">淨利率（佔售價）</div>
+<div class="stat-value" id="marginValue">—</div>
+<div class="stat-sub">淨利 ÷ 售價</div>
+</div>
+</div>
+<table class="breakdown" aria-label="成本與淨利明細">
+<tbody id="breakdownBody"></tbody>
+</table>
+<div class="wholesale-box" id="wholesaleBox">
+<h3>批發客這一單</h3>
+<div id="wholesaleBody"></div>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-primary" id="copyBtn">複製結果</button>
+<button type="button" class="btn btn-ghost" id="clearBtn">清除重填</button>
+</div>
+</section>
+<footer class="note">國際運費以台幣計；若廠商以人民幣等外幣報運費，先依該幣別匯率換成台幣再填每公斤運費。</footer>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id);};
+var els = {
+name:$("name"), currency:$("currency"), qty:$("qty"),
+foreignPrice:$("foreignPrice"), rate:$("rate"), curUnit:$("curUnit"),
+multiplier:$("multiplier"),
+rateLabel:$("rateLabel"), rateHint:$("rateHint"), rateUnit:$("rateUnit"),
+goodsSubtotal:$("goodsSubtotal"), goodsSubtotalLabel:$("goodsSubtotalLabel"),
+intlByWeight:$("intlByWeight"), intlByTotal:$("intlByTotal"),
+intlWeightFields:$("intlWeightFields"), intlTotalFields:$("intlTotalFields"),
+weight:$("weight"), weightUnit:$("weightUnit"), shipPerKg:$("shipPerKg"),
+intlTotal:$("intlTotal"), intlSubtotal:$("intlSubtotal"), intlSubtotalLabel:$("intlSubtotalLabel"),
+deliverySeg:$("deliverySeg"), domesticFee:$("domesticFee"), homeWarn:$("homeWarn"),
+linepayPct:$("linepayPct"), linepayOn:$("linepayOn"),
+priceModeSeg:$("priceModeSeg"), priceFieldLabel:$("priceFieldLabel"),
+sellingPrice:$("sellingPrice"),
+errBox:$("errBox"), profitStat:$("profitStat"), profitValue:$("profitValue"),
+profitSub:$("profitSub"), totalCostValue:$("totalCostValue"),
+totalCostSub:$("totalCostSub"), marginValue:$("marginValue"),
+breakdownBody:$("breakdownBody"),
+wholesaleQty:$("wholesaleQty"), wholesalePrice:$("wholesalePrice"),
+wholesaleShipSeg:$("wholesaleShipSeg"), wholesaleFeeFields:$("wholesaleFeeFields"),
+wholesaleFee:$("wholesaleFee"), wholesaleFeeHint:$("wholesaleFeeHint"),
+wholesaleFeeLabel:$("wholesaleFeeLabel"),
+wholesaleHomeWarn:$("wholesaleHomeWarn"),
+wholesaleSubtotal:$("wholesaleSubtotal"), wholesaleSubtotalLabel:$("wholesaleSubtotalLabel"),
+wholesaleShipRowLabel:$("wholesaleShipRowLabel"), wholesaleShipRowAmt:$("wholesaleShipRowAmt"),
+wholesalePayableLabel:$("wholesalePayableLabel"), wholesalePayableAmt:$("wholesalePayableAmt"),
+wholesaleBody:$("wholesaleBody"),
+copyBtn:$("copyBtn"), clearBtn:$("clearBtn")
+};
+var intlMode = "weight";
+var deliveryMode = "home";
+var priceMode = "total";
+var wholesaleShipMode = "separate";
+var lastResult = null;
+var lastWholesale = null;
+
+function num(el){
+var v = parseFloat(el.value);
+return isFinite(v)? v: NaN;
+}
+function fmt(n, digits){
+if (!isFinite(n)) return "—";
+var d = (digits === undefined)? (Math.abs(n % 1) > 0.004? 1: 0): digits;
+return n.toLocaleString("zh-TW",{minimumFractionDigits:d, maximumFractionDigits:d});
+}
+function nt(n){ return "NT$" + fmt(n);}
+function pctFmt(n){
+if (!isFinite(n)) return "—";
+var s = n.toFixed(2).replace(/\.?0+$/, "");
+return s + "%";
+}
+function deliveryLabel(){
+return {home:"宅配", store:"7-11 店到店", free:"免運／自取", custom:"自訂"}[deliveryMode];
+}
+var currencyNames = {USD:"美金", JPY:"日圓", KRW:"韓元", CNY:"人民幣",
+EUR:"歐元", HKD:"港幣", GBP:"英鎊", AUD:"澳幣", "其他":"外幣"};
+function curName(){ return currencyNames[els.currency.value] || "外幣";}
+function fmtRate(n){
+if (!isFinite(n)) return "—";
+return n.toLocaleString("zh-TW",{maximumFractionDigits:4});
+}
+/* 匯率填法依幣別：韓元、日圓用「1 台幣換多少外幣」（除法）；
+   美金、人民幣等用「1 外幣換多少台幣」（乘法），打現在匯率比較直覺。
+   example 只是填法範例，不是即時匯率。 */
+var rateConfig = {
+USD:{divide:false, example:"31.5"},
+JPY:{divide:true, example:"5"},
+KRW:{divide:true, example:"40"},
+CNY:{divide:false, example:"4.5"},
+EUR:{divide:false, example:"36"},
+HKD:{divide:false, example:"4"},
+GBP:{divide:false, example:"42"},
+AUD:{divide:false, example:"20"},
+"其他":{divide:false, example:""}
+};
+function rateCfg(){ return rateConfig[els.currency.value] || rateConfig["其他"];}
+function goodsFormula(foreign, multiplier, rate, qty){
+var cur = els.currency.value === "其他"? "外幣": els.currency.value;
+var s = cur + " " + fmt(foreign);
+if (isFinite(multiplier) && Math.abs(multiplier - 1) > 0.000001){
+s += " × " + fmtRate(multiplier);
+}
+if (rateCfg().divide){
+s += " ÷ 匯率 " + fmtRate(rate) + "（1 台幣換 " + fmtRate(rate) + " " + curName() + "）";
+} else {
+s += " × 匯率 " + fmtRate(rate) + "（1 " + curName() + "換 " + fmtRate(rate) + " 台幣）";
+}
+if (qty > 1) s += " × " + fmt(qty) + " 件";
+return s;
+}
+
+function wholesaleShipLabel(){
+return {separate:"運費另計", home:"含宅配運費", store:"含 7-11 運費"}[wholesaleShipMode];
+}
+function renderWholesaleBox(ws, hint, retailPerProfit){
+if (!ws){
+els.wholesaleBody.innerHTML = '<p class="wholesale-hint">' + hint + "</p>";
+return;
+}
+function wrow(label, note, amount, cls){
+return '<tr' + (cls? ' class="' + cls + '"': "") + "><td>" + label +
+(note? '<span class="row-note">' + note + "</span>": "") +
+'</td><td class="amt">' + amount + "</td></tr>";
+}
+var compare = "";
+if (isFinite(retailPerProfit)){
+var diff = retailPerProfit - ws.profit / ws.qty;
+compare = diff >= 0
+? "每件比零售少賺 " + nt(diff)
+: "每件比零售多賺 " + nt(-diff);
+}
+var rows = "";
+rows += wrow("批發總額", "每件 " + nt(ws.priceEach) + " × " + fmt(ws.qty) + " 件", nt(ws.revenue));
+if (ws.shipMode === "separate" && isFinite(ws.separateFee)){
+rows += wrow("批發客應付總額", "批發總額 ＋ 運費另計 " + nt(ws.separateFee), nt(ws.payable));
+}
+rows += wrow("商品台幣成本", "每件 " + nt(ws.goods / ws.qty) + " × " + fmt(ws.qty) + " 件", "− " + nt(ws.goods));
+rows += wrow("國際運費", "每件 " + nt(ws.intl / ws.qty) + " × " + fmt(ws.qty) + " 件", "− " + nt(ws.intl));
+rows += wrow("國內運費", wholesaleShipLabel() +
+(ws.shipMode === "separate"
+? (isFinite(ws.separateFee)
+? " " + nt(ws.separateFee) + "（批發客另外付，不扣你的淨利）"
+: "（批發客另外付，不扣你的淨利）")
+: (ws.homeFloorApplied? "（填 " + nt(ws.feeRaw) + "，以最少 120 計）": "（已含在批發價裡）")),
+ws.shipMode === "separate"
+? (isFinite(ws.separateFee)? "另計 " + nt(ws.separateFee): "另計")
+: "− " + nt(ws.domestic));
+rows += wrow("LINE Pay 手續費", pctFmt(ws.linepayPct) + " × 批發總額（批發一律算）", "− " + nt(ws.linepayFee));
+rows += wrow("批發總成本", "", nt(ws.totalCost), "total-row");
+rows += wrow("批發淨利", "佔批發總額 " + pctFmt(ws.margin), nt(ws.profit),
+ws.profit < 0? "loss-row": "profit-row");
+els.wholesaleBody.innerHTML =
+'<div class="wholesale-stats">' +
+'<div class="stat wholesale-profit' + (ws.profit < 0? " negative": "") + '">' +
+'<div class="stat-label">批發淨利（' + fmt(ws.qty) + ' 件）</div>' +
+'<div class="stat-value">' + nt(ws.profit) + "</div>" +
+'<div class="stat-sub">' + (ws.profit < 0? "這一單批發是虧的": compare) + "</div></div>" +
+'<div class="stat"><div class="stat-label">平均每件淨利</div>' +
+'<div class="stat-value">' + nt(ws.profit / ws.qty) + "</div></div>" +
+'<div class="stat"><div class="stat-label">批發淨利率</div>' +
+'<div class="stat-value">' + pctFmt(ws.margin) + "</div>" +
+'<div class="stat-sub">淨利 ÷ 批發總額</div></div></div>' +
+'<table class="breakdown ws-table" aria-label="批發成本與淨利明細"><tbody>' +
+rows + "</tbody></table>";
+}
+
+function render(){
+var qty = num(els.qty);
+var foreign = num(els.foreignPrice);
+var multiplier = num(els.multiplier);
+var rate = num(els.rate);
+var linepayPct = els.linepayOn.checked? num(els.linepayPct): 0;
+var domesticRaw = num(els.domesticFee);
+var priceInput = num(els.sellingPrice);
+
+var cfg = rateCfg();
+els.curUnit.textContent = els.currency.value === "其他"? "外幣": els.currency.value;
+if (cfg.divide){
+els.rateUnit.textContent = els.curUnit.textContent;
+els.rateLabel.textContent = "匯率（1 台幣換多少" + curName() + "）";
+els.rateHint.textContent = "打現在匯率，例：1 台幣 = " + cfg.example + " " + curName() + "，就填 " + cfg.example;
+} else {
+els.rateUnit.textContent = "NT$";
+els.rateLabel.textContent = "匯率（1 " + curName() + "換多少台幣）";
+els.rateHint.textContent = cfg.example
+? "打現在匯率，例：1 " + curName() + " = " + cfg.example + " 台幣，就填 " + cfg.example
+: "打現在匯率，填 1 外幣可以換到的台幣金額";
+}
+els.rate.placeholder = cfg.example? "例：" + cfg.example: "打現在匯率";
+
+var goods = NaN;
+if (isFinite(qty) && isFinite(foreign) && isFinite(multiplier) && multiplier > 0 &&
+isFinite(rate) && rate > 0){
+goods = cfg.divide
+? foreign * multiplier / rate * qty
+: foreign * multiplier * rate * qty;
+}
+
+var intl = NaN, totalWeightKg = NaN;
+if (intlMode === "weight"){
+var w = num(els.weight), perKg = num(els.shipPerKg);
+if (isFinite(w) && isFinite(qty)){
+totalWeightKg = (els.weightUnit.value === "g"? w / 1000: w) * qty;
+}
+if (isFinite(totalWeightKg) && isFinite(perKg)) intl = totalWeightKg * perKg;
+} else {
+intl = num(els.intlTotal);
+}
+
+var domestic = domesticRaw, homeFloorApplied = false;
+if (deliveryMode === "home" && isFinite(domesticRaw) && domesticRaw < 120){
+domestic = 120; homeFloorApplied = true;
+}
+els.homeWarn.className = "warn" + (homeFloorApplied? " show": "");
+
+els.goodsSubtotalLabel.textContent =
+(isFinite(multiplier) && Math.abs(multiplier - 1) > 0.000001)
+? "商品台幣成本（已 ×" + fmtRate(multiplier) + "）": "商品台幣成本";
+els.goodsSubtotal.textContent = isFinite(goods)? nt(goods): "—";
+els.intlSubtotalLabel.textContent =
+(intlMode === "weight" && isFinite(totalWeightKg))
+? "國際運費（總重 " + fmt(totalWeightKg, totalWeightKg % 1? 2: 0) + " kg）"
+: "國際運費";
+els.intlSubtotal.textContent = isFinite(intl)? nt(intl): "—";
+
+var price = NaN;
+if (isFinite(priceInput) && isFinite(qty)){
+price = priceMode === "each"? priceInput * qty: priceInput;
+}
+
+/* 批發：每件成本照上面商品＋國際運費分攤，乘批發數量；
+   LINE Pay 一律扣（批發客只收 LINE Pay），運費可另計或含在批發價裡。 */
+var wQty = num(els.wholesaleQty), wPriceEach = num(els.wholesalePrice);
+var wFeeRaw = num(els.wholesaleFee);
+var wLinepayPct = num(els.linepayPct);
+var ws = null, wsHint = "";
+var wDomestic = 0, wHomeFloor = false;
+if (wholesaleShipMode === "home"){
+wDomestic = wFeeRaw;
+if (isFinite(wFeeRaw) && wFeeRaw < 120){ wDomestic = 120; wHomeFloor = true;}
+} else if (wholesaleShipMode === "store"){
+wDomestic = wFeeRaw;
+}
+els.wholesaleHomeWarn.className = "warn" + (wHomeFloor? " show": "");
+els.wholesaleSubtotalLabel.textContent = isFinite(wQty) && wQty > 0
+? "批發總額（每件批發價 × " + fmt(wQty) + " 件）": "批發總額";
+var wRevenuePreview = (isFinite(wQty) && isFinite(wPriceEach))? wQty * wPriceEach: NaN;
+els.wholesaleSubtotal.textContent = isFinite(wRevenuePreview)? nt(wRevenuePreview): "—";
+/* 運費永遠顯示在批發總額下面：另計時加上去算應付總額；
+   含運費時標明已含在批發價裡，應付總額就是批發總額，不重複加。 */
+var wSeparateFee = (wholesaleShipMode === "separate" && isFinite(wFeeRaw) && wFeeRaw >= 0)
+? wFeeRaw: NaN;
+if (wholesaleShipMode === "separate"){
+els.wholesaleShipRowLabel.textContent = "國內運費（運費另計，批發客另外付）";
+els.wholesaleShipRowAmt.textContent = isFinite(wSeparateFee)? "+ " + nt(wSeparateFee): "—";
+els.wholesalePayableLabel.textContent = "批發客應付總額（批發總額＋運費）";
+els.wholesalePayableAmt.textContent = !isFinite(wRevenuePreview)? "—"
+: isFinite(wSeparateFee)? nt(wRevenuePreview + wSeparateFee)
+: nt(wRevenuePreview) + "＋運費";
+} else {
+els.wholesaleShipRowLabel.textContent = wholesaleShipMode === "home"
+? "國內運費（含宅配，已含在批發價裡）"
+: "國內運費（含 7-11，已含在批發價裡）";
+els.wholesaleShipRowAmt.textContent = isFinite(wDomestic)? nt(wDomestic): "—";
+els.wholesalePayableLabel.textContent = "批發客應付總額（已含運費）";
+els.wholesalePayableAmt.textContent = isFinite(wRevenuePreview)? nt(wRevenuePreview): "—";
+}
+if (!isFinite(wQty) ||!isFinite(wPriceEach)){
+wsHint = "填了批發數量和每件批發價，這裡就會算批發淨利；不填也不影響上面的零售計算。";
+} else if (wQty < 1){
+wsHint = "批發數量至少 1 件。";
+} else if (wPriceEach <= 0){
+wsHint = "每件批發價要大於 0 才能算批發淨利率。";
+} else if (!isFinite(goods) ||!isFinite(intl) ||!isFinite(qty) || qty < 1){
+wsHint = "先把上面的商品價格、匯率和國際運費填完整，批發淨利才算得出來。";
+} else if (!isFinite(wLinepayPct)){
+wsHint = "先填第 3 步的 LINE Pay 手續費 %，批發一律要扣手續費。";
+} else if (wholesaleShipMode!== "separate" &&!isFinite(wFeeRaw)){
+wsHint = "批發價含運費的話，先填批發國內運費。";
+} else {
+var wRevenue = wQty * wPriceEach;
+var wGoods = goods / qty * wQty;
+var wIntl = intl / qty * wQty;
+var wLinepayFee = wRevenue * wLinepayPct / 100;
+var wTotalCost = wGoods + wIntl + wDomestic + wLinepayFee;
+var wProfit = wRevenue - wTotalCost;
+ws = {qty:wQty, priceEach:wPriceEach, revenue:wRevenue, goods:wGoods,
+intl:wIntl, domestic:wDomestic, feeRaw:wFeeRaw, homeFloorApplied:wHomeFloor,
+separateFee:wSeparateFee,
+payable:isFinite(wSeparateFee)? wRevenue + wSeparateFee: wRevenue,
+shipMode:wholesaleShipMode, linepayPct:wLinepayPct, linepayFee:wLinepayFee,
+totalCost:wTotalCost, profit:wProfit, margin:wProfit / wRevenue * 100};
+}
+lastWholesale = ws;
+
+var err = "";
+if (isFinite(rate) && rate <= 0){
+err = "匯率要大於 0，照欄位標示的填法打現在匯率。";
+} else if (isFinite(multiplier) && multiplier <= 0){
+err = "廠商加成倍率要大於 0，照廠商給的倍率填（例如 1.05、1.1），沒加成就填 1。";
+} else if (!isFinite(goods) ||!isFinite(intl) ||!isFinite(domestic) ||
+!isFinite(linepayPct) ||!isFinite(price)){
+err = "請把商品價格、匯率、國際運費、國內運費和你的售價填完整。";
+} else if (qty < 1){
+err = "數量至少 1 件。";
+} else if (price <= 0){
+err = "售價要大於 0 才能算淨利率。";
+}
+if (err){
+els.errBox.textContent = err;
+els.errBox.className = "err show";
+els.profitValue.textContent = "—";
+els.profitSub.textContent = "";
+els.totalCostValue.textContent = "—";
+els.totalCostSub.textContent = "";
+els.marginValue.textContent = "—";
+els.breakdownBody.innerHTML = "";
+els.profitStat.className = "stat stat-profit";
+lastResult = null;
+renderWholesaleBox(ws, wsHint, NaN);
+return;
+}
+els.errBox.className = "err";
+
+var linepayFee = price * linepayPct / 100;
+var totalCost = goods + intl + domestic + linepayFee;
+var profit = price - totalCost;
+var margin = profit / price * 100;
+
+els.profitStat.className = "stat stat-profit" + (profit < 0? " negative": "");
+els.profitValue.textContent = nt(profit);
+els.profitSub.textContent = qty > 1
+? "平均每件淨利 " + nt(profit / qty) + "（共 " + fmt(qty) + " 件）"
+: (profit < 0? "這一單是虧的": "");
+els.totalCostValue.textContent = nt(totalCost);
+els.totalCostSub.textContent = qty > 1? "平均每件成本 " + nt(totalCost / qty): "";
+els.marginValue.textContent = pctFmt(margin);
+
+var cur = els.currency.value === "其他"? "外幣": els.currency.value;
+function row(label, note, amount, cls){
+return '<tr' + (cls? ' class="' + cls + '"': "") + "><td>" + label +
+(note? '<span class="row-note">' + note + "</span>": "") +
+'</td><td class="amt">' + amount + "</td></tr>";
+}
+var rows = "";
+rows += row("你的售價",
+priceMode === "each"? "每件 " + nt(priceInput) + " × " + fmt(qty) + " 件": "這一單總價，含運費",
+nt(price));
+rows += row("商品台幣成本",
+goodsFormula(foreign, multiplier, rate, qty),
+"− " + nt(goods));
+rows += row("國際運費",
+intlMode === "weight"
+? "總重 " + fmt(totalWeightKg, totalWeightKg % 1? 2: 0) + " kg × " + nt(num(els.shipPerKg)) + "/kg"
+: "直接填的總額",
+"− " + nt(intl));
+rows += row("國內運費",
+deliveryLabel() + (homeFloorApplied? "（填 " + nt(domesticRaw) + "，以最少 120 計）": ""),
+"− " + nt(domestic));
+if (els.linepayOn.checked){
+rows += row("LINE Pay 手續費", pctFmt(linepayPct) + " × 售價", "− " + nt(linepayFee));
+}
+rows += row("總成本", "", nt(totalCost), "total-row");
+rows += row("淨利", "佔售價 " + pctFmt(margin), nt(profit),
+profit < 0? "loss-row": "profit-row");
+els.breakdownBody.innerHTML = rows;
+
+renderWholesaleBox(ws, wsHint, profit / qty);
+lastResult = {
+qty:qty, foreign:foreign, multiplier:multiplier, rate:rate, goods:goods, intl:intl,
+totalWeightKg:totalWeightKg, domestic:domestic, linepayPct:linepayPct,
+linepayFee:linepayFee, price:price, totalCost:totalCost,
+profit:profit, margin:margin
+};
+}
+
+var watched = [els.name, els.qty, els.foreignPrice, els.multiplier, els.rate,
+els.weight, els.weightUnit, els.shipPerKg, els.intlTotal,
+els.domesticFee, els.linepayPct, els.linepayOn, els.sellingPrice,
+els.wholesaleQty, els.wholesalePrice, els.wholesaleFee];
+watched.forEach(function(el){
+el.addEventListener("input", render);
+el.addEventListener("change", render);
+});
+
+/* 每個幣別記住這次打的匯率，切換幣別時帶回來；沒打過的先清空，
+   避免拿韓元的 40 去算美金。 */
+var rateByCurrency = {};
+rateByCurrency[els.currency.value] = els.rate.value;
+var prevCurrency = els.currency.value;
+els.currency.addEventListener("change", function(){
+rateByCurrency[prevCurrency] = els.rate.value;
+prevCurrency = els.currency.value;
+els.rate.value = rateByCurrency[prevCurrency] || "";
+render();
+});
+
+function setIntlMode(mode){
+intlMode = mode;
+els.intlByWeight.setAttribute("aria-pressed", mode === "weight"? "true": "false");
+els.intlByTotal.setAttribute("aria-pressed", mode === "total"? "true": "false");
+els.intlWeightFields.style.display = mode === "weight"? "": "none";
+els.intlTotalFields.style.display = mode === "total"? "": "none";
+render();
+}
+els.intlByWeight.addEventListener("click", function(){ setIntlMode("weight");});
+els.intlByTotal.addEventListener("click", function(){ setIntlMode("total");});
+
+var deliveryDefaults = {home:120, store:60, free:0, custom:null};
+els.deliverySeg.addEventListener("click", function(e){
+var btn = e.target.closest("button[data-mode]");
+if (!btn) return;
+deliveryMode = btn.getAttribute("data-mode");
+var btns = els.deliverySeg.querySelectorAll("button");
+for (var i = 0; i < btns.length; i++){
+btns[i].setAttribute("aria-pressed", btns[i] === btn? "true": "false");
+}
+var d = deliveryDefaults[deliveryMode];
+if (d!== null) els.domesticFee.value = d;
+render();
+});
+
+els.priceModeSeg.addEventListener("click", function(e){
+var btn = e.target.closest("button[data-mode]");
+if (!btn) return;
+var newMode = btn.getAttribute("data-mode");
+if (newMode === priceMode) return;
+var qty = num(els.qty), p = num(els.sellingPrice);
+if (isFinite(p) && isFinite(qty) && qty > 0){
+els.sellingPrice.value = newMode === "each"
+? Math.round(p / qty * 10) / 10
+: Math.round(p * qty * 10) / 10;
+}
+priceMode = newMode;
+var btns = els.priceModeSeg.querySelectorAll("button");
+for (var i = 0; i < btns.length; i++){
+btns[i].setAttribute("aria-pressed", btns[i] === btn? "true": "false");
+}
+els.priceFieldLabel.textContent = priceMode === "each"
+? "每件售價（含運費分攤）": "售價（這一單總價，含運費）";
+render();
+});
+
+function syncWholesaleShipUI(){
+/* 運費欄位永遠顯示，不藏起來，金額才會跳出來給她看。 */
+els.wholesaleFeeFields.style.display = "";
+if (wholesaleShipMode === "separate"){
+els.wholesaleFeeLabel.textContent = "批發國內運費（運費另計，批發客另外付）";
+els.wholesaleFeeHint.textContent = "這一單一次，不乘數量。宅配最少 NT$120，量大就照實際運費填；金額會顯示在下面批發總額旁，不扣你的淨利";
+} else if (wholesaleShipMode === "home"){
+els.wholesaleFeeLabel.textContent = "批發國內運費（含宅配運費）";
+els.wholesaleFeeHint.textContent = "這一單一次，不乘數量。宅配最少以 NT$120 計算，量大就照實際運費填";
+} else {
+els.wholesaleFeeLabel.textContent = "批發國內運費（含 7-11 運費）";
+els.wholesaleFeeHint.textContent = "這一單一次，不乘數量。7-11 店到店運費，照實際金額填";
+}
+}
+els.wholesaleShipSeg.addEventListener("click", function(e){
+var btn = e.target.closest("button[data-mode]");
+if (!btn) return;
+var prevMode = wholesaleShipMode;
+wholesaleShipMode = btn.getAttribute("data-mode");
+var btns = els.wholesaleShipSeg.querySelectorAll("button");
+for (var i = 0; i < btns.length; i++){
+btns[i].setAttribute("aria-pressed", btns[i] === btn? "true": "false");
+}
+if (wholesaleShipMode!== prevMode){
+var feeNow = num(els.wholesaleFee);
+if (wholesaleShipMode === "separate"){
+if (!isFinite(feeNow)) els.wholesaleFee.value = 120;
+} else if (prevMode === "separate" && isFinite(feeNow)){
+/* 從另計切過來，保留她剛填的運費金額；宅配低於 120 由計算補到 120。 */
+if (wholesaleShipMode === "home" && feeNow < 120) els.wholesaleFee.value = 120;
+} else {
+els.wholesaleFee.value = wholesaleShipMode === "home"? 120: 60;
+}
+}
+syncWholesaleShipUI();
+render();
+});
+
+els.clearBtn.addEventListener("click", function(){
+els.name.value = ""; els.qty.value = 1;
+els.foreignPrice.value = ""; els.multiplier.value = 1; els.rate.value = "";
+rateByCurrency[els.currency.value] = "";
+els.weight.value = ""; els.shipPerKg.value = ""; els.intlTotal.value = "";
+els.sellingPrice.value = "";
+els.wholesaleQty.value = ""; els.wholesalePrice.value = "";
+els.wholesaleFee.value = 120; wholesaleShipMode = "separate";
+syncWholesaleShipUI();
+var wsBtns = els.wholesaleShipSeg.querySelectorAll("button");
+for (var i = 0; i < wsBtns.length; i++){
+wsBtns[i].setAttribute("aria-pressed",
+wsBtns[i].getAttribute("data-mode") === "separate"? "true": "false");
+}
+els.foreignPrice.focus();
+render();
+});
+
+els.copyBtn.addEventListener("click", function(){
+if (!lastResult &&!lastWholesale){ flashCopy("先填完整再複製"); return;}
+var r = lastResult;
+var cur = els.currency.value === "其他"? "外幣": els.currency.value;
+var lines = [];
+lines.push("" + els.name.value.trim());
+if (r){
+lines.push("售價：" + nt(r.price) + (r.qty > 1? "（" + fmt(r.qty) + " 件）": ""));
+lines.push("商品：" + goodsFormula(r.foreign, r.multiplier, r.rate, r.qty) +
+" = " + nt(r.goods));
+lines.push("國際運費：" + nt(r.intl) +
+(intlMode === "weight"? "（總重 " + fmt(r.totalWeightKg, r.totalWeightKg % 1? 2: 0) +
+" kg × " + nt(num(els.shipPerKg)) + "/kg）": ""));
+lines.push("國內運費（" + deliveryLabel() + "）：" + nt(r.domestic));
+if (els.linepayOn.checked){
+lines.push("LINE Pay 手續費（" + pctFmt(r.linepayPct) + "）：" + nt(r.linepayFee));
+}
+lines.push("總成本：" + nt(r.totalCost));
+lines.push("淨利：" + nt(r.profit) + "（淨利率 " + pctFmt(r.margin) + "）");
+}
+if (lastWholesale){
+var w = lastWholesale;
+lines.push("");
+lines.push("【批發客】每件批發價：" + nt(w.priceEach) + " × " + fmt(w.qty) +
+" 件 = " + nt(w.revenue) + "（" + wholesaleShipLabel() + "）");
+if (w.shipMode === "separate" && isFinite(w.separateFee)){
+lines.push("國內運費另計：" + nt(w.separateFee) +
+"／批發客應付總額：" + nt(w.payable));
+} else if (w.shipMode!== "separate"){
+lines.push("國內運費（已含在批發價裡）：" + nt(w.domestic));
+}
+lines.push("批發商品成本：" + nt(w.goods) + "／國際運費：" + nt(w.intl) +
+"／國內運費：" + (w.shipMode === "separate"
+? (isFinite(w.separateFee)? "另計 " + nt(w.separateFee): "另計")
+: nt(w.domestic)));
+lines.push("LINE Pay 手續費（" + pctFmt(w.linepayPct) + "）：" + nt(w.linepayFee));
+lines.push("批發總成本：" + nt(w.totalCost));
+lines.push("批發淨利：" + nt(w.profit) + "（每件 " + nt(w.profit / w.qty) +
+"，淨利率 " + pctFmt(w.margin) + "）");
+}
+copyText(lines.join("\n"));
+});
+
+function flashCopy(msg){
+var old = els.copyBtn.textContent;
+els.copyBtn.textContent = msg;
+setTimeout(function(){ els.copyBtn.textContent = old;}, 1800);
+}
+function copyText(text){
+function done(){ flashCopy("已複製 ✓");}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { flashCopy("複製失敗，請手動抄下");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+render();
+})();
+</script>
+</body>
+</html>
