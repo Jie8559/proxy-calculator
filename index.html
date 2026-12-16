@@ -90,6 +90,12 @@ input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--tea
 .unit{flex:none;display:flex;align-items:center;padding:0 4px;color:var(--muted);font-size:13.5px;white-space:nowrap}
 .subtotal{margin-top:14px;background:var(--teal-soft);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
 .subtotal b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.combined{margin-top:10px;background:var(--teal);color:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+@media (prefers-color-scheme: dark){.combined{color:#0c1714}}
+.combined-label{font-weight:700;font-size:15.5px;line-height:1.4}
+.combined-note{display:block;font-weight:400;font-size:12.5px;opacity:.88;margin-top:2px}
+.combined b{font-size:clamp(22px,6vw,28px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+tr.subtotal-row td{background:var(--teal-soft);color:var(--teal);font-weight:700}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .seg button{flex:1 1 auto;min-height:44px;padding:8px 10px;font:inherit;font-size:14.5px;font-weight:500;border:1.5px solid var(--line);border-radius:10px;background:var(--input-bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
@@ -236,6 +242,10 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 </label>
 </div>
 <div class="subtotal"><span id="intlSubtotalLabel">國際運費</span><b id="intlSubtotal">—</b></div>
+<div class="combined" aria-live="polite">
+<span class="combined-label">廠商成本＋國際運費<span class="combined-note" id="vendorIntlNote">商品台幣成本＋國際運費</span></span>
+<b id="vendorIntlTotal">—</b>
+</div>
 </section>
 
 <section class="card" aria-labelledby="h-domestic">
@@ -362,6 +372,7 @@ intlByWeight:$("intlByWeight"), intlByTotal:$("intlByTotal"),
 intlWeightFields:$("intlWeightFields"), intlTotalFields:$("intlTotalFields"),
 weight:$("weight"), weightUnit:$("weightUnit"), shipPerKg:$("shipPerKg"),
 intlTotal:$("intlTotal"), intlSubtotal:$("intlSubtotal"), intlSubtotalLabel:$("intlSubtotalLabel"),
+vendorIntlTotal:$("vendorIntlTotal"), vendorIntlNote:$("vendorIntlNote"),
 deliverySeg:$("deliverySeg"), domesticFee:$("domesticFee"), homeWarn:$("homeWarn"),
 linepayPct:$("linepayPct"), linepayOn:$("linepayOn"),
 priceModeSeg:$("priceModeSeg"), priceFieldLabel:$("priceFieldLabel"),
@@ -470,6 +481,7 @@ rows += wrow("批發客應付總額", "批發總額 ＋ 運費另計 " + nt(ws.s
 }
 rows += wrow("商品台幣成本", "每件 " + nt(ws.goods / ws.qty) + " × " + fmt(ws.qty) + " 件", "− " + nt(ws.goods));
 rows += wrow("國際運費", "每件 " + nt(ws.intl / ws.qty) + " × " + fmt(ws.qty) + " 件", "− " + nt(ws.intl));
+rows += wrow("廠商成本＋國際運費", "商品台幣成本＋國際運費，平均每件 " + nt((ws.goods + ws.intl) / ws.qty), nt(ws.goods + ws.intl), "subtotal-row");
 rows += wrow("國內運費", wholesaleShipLabel() +
 (ws.shipMode === "separate"
 ? (isFinite(ws.separateFee)
@@ -556,6 +568,12 @@ els.intlSubtotalLabel.textContent =
 ? "國際運費（總重 " + fmt(totalWeightKg, totalWeightKg % 1? 2: 0) + " kg）"
 : "國際運費";
 els.intlSubtotal.textContent = isFinite(intl)? nt(intl): "—";
+var vendorIntl = (isFinite(goods) && isFinite(intl))? goods + intl: NaN;
+els.vendorIntlTotal.textContent = isFinite(vendorIntl)? nt(vendorIntl): "—";
+els.vendorIntlNote.textContent = isFinite(vendorIntl)
+? "商品 " + nt(goods) + " ＋ 國際運費 " + nt(intl) +
+(isFinite(qty) && qty > 1? "（共 " + fmt(qty) + " 件，平均每件 " + nt(vendorIntl / qty) + "）": "")
+: "商品台幣成本＋國際運費";
 
 var price = NaN;
 if (isFinite(priceInput) && isFinite(qty)){
@@ -688,6 +706,9 @@ intlMode === "weight"
 ? "總重 " + fmt(totalWeightKg, totalWeightKg % 1? 2: 0) + " kg × " + nt(num(els.shipPerKg)) + "/kg"
 : "直接填的總額",
 "− " + nt(intl));
+rows += row("廠商成本＋國際運費",
+"商品台幣成本＋國際運費" + (qty > 1? "，平均每件 " + nt((goods + intl) / qty): ""),
+nt(goods + intl), "subtotal-row");
 rows += row("國內運費",
 deliveryLabel() + (homeFloorApplied? "（填 " + nt(domesticRaw) + "，以最少 120 計）": ""),
 "− " + nt(domestic));
@@ -702,6 +723,7 @@ els.breakdownBody.innerHTML = rows;
 renderWholesaleBox(ws, wsHint, profit / qty);
 lastResult = {
 qty:qty, foreign:foreign, multiplier:multiplier, rate:rate, goods:goods, intl:intl,
+vendorIntl:goods + intl,
 totalWeightKg:totalWeightKg, domestic:domestic, linepayPct:linepayPct,
 linepayFee:linepayFee, price:price, totalCost:totalCost,
 profit:profit, margin:margin
@@ -844,6 +866,8 @@ lines.push("商品：" + goodsFormula(r.foreign, r.multiplier, r.rate, r.qty) +
 lines.push("國際運費：" + nt(r.intl) +
 (intlMode === "weight"? "（總重 " + fmt(r.totalWeightKg, r.totalWeightKg % 1? 2: 0) +
 " kg × " + nt(num(els.shipPerKg)) + "/kg）": ""));
+lines.push("廠商成本＋國際運費：" + nt(r.vendorIntl) +
+(r.qty > 1? "（平均每件 " + nt(r.vendorIntl / r.qty) + "）": ""));
 lines.push("國內運費（" + deliveryLabel() + "）：" + nt(r.domestic));
 if (els.linepayOn.checked){
 lines.push("LINE Pay 手續費（" + pctFmt(r.linepayPct) + "）：" + nt(r.linepayFee));
@@ -862,6 +886,8 @@ lines.push("國內運費另計：" + nt(w.separateFee) +
 } else if (w.shipMode!== "separate"){
 lines.push("國內運費（已含在批發價裡）：" + nt(w.domestic));
 }
+lines.push("批發廠商成本＋國際運費：" + nt(w.goods + w.intl) +
+"（平均每件 " + nt((w.goods + w.intl) / w.qty) + "）");
 lines.push("批發商品成本：" + nt(w.goods) + "／國際運費：" + nt(w.intl) +
 "／國內運費：" + (w.shipMode === "separate"
 ? (isFinite(w.separateFee)? "另計 " + nt(w.separateFee): "另計")
