@@ -16,12 +16,12 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；批發客試算也一起算。" />
+<meta name="description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="代購計算工具" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:title" content="代購計算工具" />
-<meta property="og:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；批發客試算也一起算。" />
+<meta property="og:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta property="og:url" content="https://jie8559.github.io/proxy-calculator/" />
 <meta property="og:image" content="https://jie8559.github.io/proxy-calculator/image.jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="代購計算工具：計算機圖示，外幣換算、廠商加成、國際運費、LINE Pay 手續費、批發試算" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="代購計算工具" />
-<meta name="twitter:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；批發客試算也一起算。" />
+<meta name="twitter:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta name="twitter:image" content="https://jie8559.github.io/proxy-calculator/image.jpeg" />
 <title>代購計算工具</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,31 @@ input.switch:checked{background:var(--teal)}
 input.switch:checked::after{left:20px}
 input.switch:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .price-input{font-size:20px!important;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.chips-label{color:var(--muted);font-size:13px}
+.chips button{min-height:36px;padding:6px 11px;font:inherit;font-size:14px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;background:var(--input-bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chips-amber button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+@media (prefers-color-scheme: dark){
+.chips button[aria-pressed="true"]{color:#0c1714}
+.chips-amber button[aria-pressed="true"]{color:#241a0c}
+}
+.suggest{margin-top:14px;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.suggest-retail{background:var(--teal-soft);border:1.5px solid var(--teal)}
+.suggest-wholesale{background:var(--amber-soft);border:1.5px solid var(--amber)}
+.suggest-label{font-weight:700;font-size:15.5px}
+.suggest-note{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;max-width:420px}
+.suggest-action{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.suggest-price{font-size:clamp(24px,6vw,30px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.suggest-retail .suggest-price{color:var(--teal)}
+.suggest-wholesale .suggest-price{color:var(--amber)}
+.suggest-apply{min-height:44px;padding:8px 16px;font:inherit;font-size:14.5px;font-weight:700;border-radius:10px;cursor:pointer;border:1.5px solid var(--teal);background:var(--teal);color:#fff}
+.suggest-wholesale .suggest-apply{border-color:var(--amber);background:var(--amber)}
+@media (prefers-color-scheme: dark){
+.suggest-apply{color:#0c1714}
+.suggest-wholesale .suggest-apply{color:#241a0c}
+}
+.suggest-apply:disabled{opacity:.45;cursor:not-allowed}
 .result-card{border-color:var(--teal);border-width:1.5px}
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:var(--input-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -169,7 +194,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <div class="wrap">
 <header class="top">
 <h1>代購計算工具</h1>
-<p>售價由你自己定。填廠商給的外幣價格、依幣別打現在匯率（廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費，再把國內運費和 LINE Pay 手續費都算進去，馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；要算給批發客的話，第 5 步再填批發數量和每件批發價，批發淨利會一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
+<p>售價由你自己定。填廠商給的外幣價格、依幣別打現在匯率（廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費，再把國內運費和 LINE Pay 手續費都算進去，馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；第 4、5 步填想賺的利潤 %，會反推零售和批發的建議參考價（含國內運費與 LINE Pay），一鍵帶入後你再自己決定最終價格，批發淨利也一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
 </header>
 
 <div class="layout">
@@ -277,28 +302,72 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 
 <section class="card" aria-labelledby="h-price">
 <h2 id="h-price"><span class="step">4</span>你的售價（一般客人）</h2>
-<p class="card-sub">填你自己定的售價（含國內運費），工具只負責算淨利。</p>
+<p class="card-sub">先填想賺的利潤 %，工具會依成本、國內運費和 LINE Pay 反推建議參考售價；帶入後可以再改，最終售價由你決定。</p>
 <div class="seg" role="group" aria-label="售價填法" id="priceModeSeg">
 <button type="button" data-mode="total" aria-pressed="true">這一單總價</button>
 <button type="button" data-mode="each" aria-pressed="false">每件售價</button>
 </div>
 <div class="grid" style="margin-top:14px">
-<label class="field full"><span id="priceFieldLabel">售價（這一單總價，含運費）</span>
+<label class="field">想賺的利潤 %
+<span class="field-hint">淨利佔售價的 %，扣完成本、運費和手續費後</span>
+<span class="input-row"><input type="number" id="retailMarginPct" value="30" min="0" step="any" inputmode="decimal"><span class="unit">%</span></span>
+</label>
+<label class="field"><span id="priceFieldLabel">售價（這一單總價，含運費）</span>
+<span class="field-hint">你最後定的價格，可以自己改</span>
 <span class="input-row"><input type="number" class="price-input" id="sellingPrice" value="2580" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
 </label>
+</div>
+<div class="chips" role="group" aria-label="常用零售利潤 %">
+<span class="chips-label">常用利潤 %</span>
+<button type="button" data-margin-target="retailMarginPct" data-margin-value="15" aria-pressed="false">15%</button>
+<button type="button" data-margin-target="retailMarginPct" data-margin-value="20" aria-pressed="false">20%</button>
+<button type="button" data-margin-target="retailMarginPct" data-margin-value="25" aria-pressed="false">25%</button>
+<button type="button" data-margin-target="retailMarginPct" data-margin-value="30" aria-pressed="true">30%</button>
+</div>
+<div class="suggest suggest-retail" aria-live="polite">
+<div>
+<span class="suggest-label">建議參考售價</span>
+<span class="suggest-note" id="retailSuggestNote">依想賺的利潤 % 反推，參考用，最終售價由你決定</span>
+</div>
+<div class="suggest-action">
+<b class="suggest-price" id="retailSuggestPrice">—</b>
+<button type="button" class="suggest-apply" id="applyRetailSuggest" disabled>帶入售價</button>
+</div>
 </div>
 </section>
 
 <section class="card" aria-labelledby="h-wholesale">
 <h2 id="h-wholesale"><span class="step step-amber">5</span>算給批發客（選填）</h2>
-<p class="card-sub">批發價由你自己定。商品和國際運費照上面算出的每件成本，乘批發數量；批發客一律 LINE Pay，手續費一定算進去（用第 3 步填的 %，就算上面的開關關掉也一樣）。運費金額直接填在下面，會顯示在批發總額那邊。</p>
+<p class="card-sub">先填批發數量和想賺的利潤 %，工具會依每件成本（商品＋國際運費）和 LINE Pay 反推建議參考批發價；帶入後可以再改，最終批發價由你決定。批發客一律 LINE Pay，手續費一定算進去（用第 3 步填的 %，就算上面的開關關掉也一樣）。</p>
 <div class="grid">
 <label class="field">批發數量
 <span class="input-row"><input type="number" id="wholesaleQty" value="3" min="1" step="1" inputmode="numeric"><span class="unit">件</span></span>
 </label>
-<label class="field">每件批發價
+<label class="field">想賺的利潤 %
+<span class="field-hint">淨利佔批發總額的 %，扣完成本和手續費後</span>
+<span class="input-row"><input type="number" id="wholesaleMarginPct" value="20" min="0" step="any" inputmode="decimal"><span class="unit">%</span></span>
+</label>
+<label class="field full">每件批發價
+<span class="field-hint">你最後定的價格，可以自己改；沒頭緒就先看下面建議價，點「帶入批發價」</span>
 <span class="input-row"><input type="number" class="price-input" id="wholesalePrice" value="1980" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
 </label>
+</div>
+<div class="chips chips-amber" role="group" aria-label="常用批發利潤 %">
+<span class="chips-label">常用利潤 %</span>
+<button type="button" data-margin-target="wholesaleMarginPct" data-margin-value="15" aria-pressed="false">15%</button>
+<button type="button" data-margin-target="wholesaleMarginPct" data-margin-value="20" aria-pressed="true">20%</button>
+<button type="button" data-margin-target="wholesaleMarginPct" data-margin-value="25" aria-pressed="false">25%</button>
+<button type="button" data-margin-target="wholesaleMarginPct" data-margin-value="30" aria-pressed="false">30%</button>
+</div>
+<div class="suggest suggest-wholesale" aria-live="polite">
+<div>
+<span class="suggest-label">建議參考批發價（每件）</span>
+<span class="suggest-note" id="wholesaleSuggestNote">依想賺的利潤 % 反推，參考用，最終批發價由你決定</span>
+</div>
+<div class="suggest-action">
+<b class="suggest-price" id="wholesaleSuggestPrice">—</b>
+<button type="button" class="suggest-apply" id="applyWholesaleSuggest" disabled>帶入批發價</button>
+</div>
 </div>
 <div class="seg" role="group" aria-label="批發運費算法" id="wholesaleShipSeg" style="margin-top:14px">
 <button type="button" data-mode="separate" aria-pressed="true">運費另計</button>
@@ -376,12 +445,18 @@ vendorIntlTotal:$("vendorIntlTotal"), vendorIntlNote:$("vendorIntlNote"),
 deliverySeg:$("deliverySeg"), domesticFee:$("domesticFee"), homeWarn:$("homeWarn"),
 linepayPct:$("linepayPct"), linepayOn:$("linepayOn"),
 priceModeSeg:$("priceModeSeg"), priceFieldLabel:$("priceFieldLabel"),
-sellingPrice:$("sellingPrice"),
+sellingPrice:$("sellingPrice"), retailMarginPct:$("retailMarginPct"),
+retailSuggestPrice:$("retailSuggestPrice"), retailSuggestNote:$("retailSuggestNote"),
+applyRetailSuggest:$("applyRetailSuggest"),
 errBox:$("errBox"), profitStat:$("profitStat"), profitValue:$("profitValue"),
 profitSub:$("profitSub"), totalCostValue:$("totalCostValue"),
 totalCostSub:$("totalCostSub"), marginValue:$("marginValue"),
 breakdownBody:$("breakdownBody"),
 wholesaleQty:$("wholesaleQty"), wholesalePrice:$("wholesalePrice"),
+wholesaleMarginPct:$("wholesaleMarginPct"),
+wholesaleSuggestPrice:$("wholesaleSuggestPrice"),
+wholesaleSuggestNote:$("wholesaleSuggestNote"),
+applyWholesaleSuggest:$("applyWholesaleSuggest"),
 wholesaleShipSeg:$("wholesaleShipSeg"), wholesaleFeeFields:$("wholesaleFeeFields"),
 wholesaleFee:$("wholesaleFee"), wholesaleFeeHint:$("wholesaleFeeHint"),
 wholesaleFeeLabel:$("wholesaleFeeLabel"),
@@ -398,6 +473,8 @@ var priceMode = "total";
 var wholesaleShipMode = "separate";
 var lastResult = null;
 var lastWholesale = null;
+var lastRetailSuggest = null;
+var lastWholesaleSuggest = null;
 
 function num(el){
 var v = parseFloat(el.value);
@@ -413,6 +490,32 @@ function pctFmt(n){
 if (!isFinite(n)) return "—";
 var s = n.toFixed(2).replace(/\.?0+$/, "");
 return s + "%";
+}
+/* 依想賺的利潤 %（淨利佔售價）反推參考價：
+   售價 = 成本 ÷（1 − 利潤% − LINE Pay%），每件進位到十位數，
+   帶入後實際淨利率會略高於目標。 */
+function suggestPrice(base, qty, targetPct, feePct){
+if (!isFinite(base) || base <= 0 ||!isFinite(qty) || qty < 1 ||
+!isFinite(targetPct) || targetPct < 0 ||!isFinite(feePct) || feePct < 0){
+return null;
+}
+var denom = 1 - targetPct / 100 - feePct / 100;
+if (denom <= 0) return null;
+var each = Math.ceil(base / denom / qty / 10) * 10;
+if (each <= 0) each = 10;
+var total = each * qty;
+var profit = total - base - total * feePct / 100;
+return {each:each, total:total, qty:qty, targetPct:targetPct,
+feePct:feePct, actualMargin:profit / total * 100};
+}
+function syncMarginChips(){
+var btns = document.querySelectorAll("[data-margin-target]");
+for (var i = 0; i < btns.length; i++){
+var input = $(btns[i].getAttribute("data-margin-target"));
+var pressed = input && parseFloat(input.value) ===
+parseFloat(btns[i].getAttribute("data-margin-value"));
+btns[i].setAttribute("aria-pressed", pressed? "true": "false");
+}
 }
 function deliveryLabel(){
 return {home:"宅配", store:"7-11 店到店", free:"免運／自取", custom:"自訂"}[deliveryMode];
@@ -580,6 +683,38 @@ if (isFinite(priceInput) && isFinite(qty)){
 price = priceMode === "each"? priceInput * qty: priceInput;
 }
 
+/* 零售建議參考價：成本含國內運費，LINE Pay 依開關決定算不算。 */
+var retailTarget = num(els.retailMarginPct);
+lastRetailSuggest = suggestPrice(goods + intl + domestic, qty,
+retailTarget, linepayPct);
+if (lastRetailSuggest){
+els.retailSuggestPrice.textContent = nt(priceMode === "each"
+? lastRetailSuggest.each: lastRetailSuggest.total);
+els.retailSuggestNote.textContent =
+(priceMode === "each"
+? "每件價，這一單共 " + nt(lastRetailSuggest.total) +
+(qty > 1? "（" + fmt(qty) + " 件）": "")
+: qty > 1
+? "這一單總價，平均每件 " + nt(lastRetailSuggest.each) +
+" × " + fmt(qty) + " 件"
+: "這一單總價") +
+"，含國內運費" +
+(els.linepayOn.checked? "與 LINE Pay 手續費": "，不含 LINE Pay（開關已關）") +
+"；已進位到十位數，帶入後淨利率約 " +
+pctFmt(lastRetailSuggest.actualMargin) +
+"。參考用，最終售價由你決定。";
+els.applyRetailSuggest.disabled = false;
+} else {
+els.retailSuggestPrice.textContent = "—";
+els.applyRetailSuggest.disabled = true;
+els.retailSuggestNote.textContent =
+!isFinite(retailTarget) || retailTarget < 0
+? "填想賺的利潤 %，這裡就會反推建議參考售價。"
+: isFinite(linepayPct) && retailTarget + linepayPct >= 100
+? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出參考價。"
+: "先把商品價格、匯率、國際運費和國內運費填完整，才算得出參考價。";
+}
+
 /* 批發：每件成本照上面商品＋國際運費分攤，乘批發數量；
    LINE Pay 一律扣（批發客只收 LINE Pay），運費可另計或含在批發價裡。 */
 var wQty = num(els.wholesaleQty), wPriceEach = num(els.wholesalePrice);
@@ -617,6 +752,40 @@ els.wholesaleShipRowAmt.textContent = isFinite(wDomestic)? nt(wDomestic): "—";
 els.wholesalePayableLabel.textContent = "批發客應付總額（已含運費）";
 els.wholesalePayableAmt.textContent = isFinite(wRevenuePreview)? nt(wRevenuePreview): "—";
 }
+/* 批發建議參考價：每件成本乘批發數量，LINE Pay 一律算；
+   運費另計時不含國內運費，含運費時把國內運費算進成本反推。 */
+var wholesaleTarget = num(els.wholesaleMarginPct);
+var wSuggestBase = (isFinite(goods) && isFinite(intl) &&
+isFinite(qty) && qty >= 1 && isFinite(wQty))
+? (goods + intl) / qty * wQty + wDomestic: NaN;
+lastWholesaleSuggest = suggestPrice(wSuggestBase, wQty,
+wholesaleTarget, wLinepayPct);
+if (lastWholesaleSuggest){
+els.wholesaleSuggestPrice.textContent = nt(lastWholesaleSuggest.each);
+els.wholesaleSuggestNote.textContent =
+"每件價，" + fmt(wQty) + " 件共 " + nt(lastWholesaleSuggest.total) +
+(wholesaleShipMode === "separate"
+? "，國內運費另計、不含在建議價裡"
+: "，已含國內運費") +
+"，含 LINE Pay 手續費；已進位到十位數，帶入後淨利率約 " +
+pctFmt(lastWholesaleSuggest.actualMargin) +
+"。參考用，最終批發價由你決定。";
+els.applyWholesaleSuggest.disabled = false;
+} else {
+els.wholesaleSuggestPrice.textContent = "—";
+els.applyWholesaleSuggest.disabled = true;
+els.wholesaleSuggestNote.textContent =
+!isFinite(wholesaleTarget) || wholesaleTarget < 0
+? "填想賺的利潤 %，這裡就會反推建議參考批發價。"
+: isFinite(wLinepayPct) && wholesaleTarget + wLinepayPct >= 100
+? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出參考價。"
+: !isFinite(wQty) || wQty < 1
+? "填批發數量（至少 1 件），才算得出建議參考批發價。"
+: wholesaleShipMode!== "separate" &&!isFinite(wFeeRaw)
+? "批發價含運費的話，先填批發國內運費，才算得出參考價。"
+: "先把上面的商品價格、匯率、國際運費和 LINE Pay 手續費 % 填完整，才算得出參考價。";
+}
+syncMarginChips();
 if (!isFinite(wQty) ||!isFinite(wPriceEach)){
 wsHint = "填了批發數量和每件批發價，這裡就會算批發淨利；不填也不影響上面的零售計算。";
 } else if (wQty < 1){
@@ -733,6 +902,7 @@ profit:profit, margin:margin
 var watched = [els.name, els.qty, els.foreignPrice, els.multiplier, els.rate,
 els.weight, els.weightUnit, els.shipPerKg, els.intlTotal,
 els.domesticFee, els.linepayPct, els.linepayOn, els.sellingPrice,
+els.retailMarginPct, els.wholesaleMarginPct,
 els.wholesaleQty, els.wholesalePrice, els.wholesaleFee];
 watched.forEach(function(el){
 el.addEventListener("input", render);
@@ -835,6 +1005,34 @@ syncWholesaleShipUI();
 render();
 });
 
+var marginChips = document.querySelectorAll("[data-margin-target]");
+for (var ci = 0; ci < marginChips.length; ci++){
+marginChips[ci].addEventListener("click", function(){
+var input = $(this.getAttribute("data-margin-target"));
+if (!input) return;
+input.value = this.getAttribute("data-margin-value");
+render();
+});
+}
+function flashApply(btn, msg){
+var old = btn.textContent;
+btn.textContent = msg;
+setTimeout(function(){ btn.textContent = old;}, 1600);
+}
+els.applyRetailSuggest.addEventListener("click", function(){
+if (!lastRetailSuggest) return;
+els.sellingPrice.value = priceMode === "each"
+? lastRetailSuggest.each: lastRetailSuggest.total;
+render();
+flashApply(els.applyRetailSuggest, "已帶入 ✓");
+});
+els.applyWholesaleSuggest.addEventListener("click", function(){
+if (!lastWholesaleSuggest) return;
+els.wholesalePrice.value = lastWholesaleSuggest.each;
+render();
+flashApply(els.applyWholesaleSuggest, "已帶入 ✓");
+});
+
 els.clearBtn.addEventListener("click", function(){
 els.name.value = ""; els.qty.value = 1;
 els.foreignPrice.value = ""; els.multiplier.value = 1; els.rate.value = "";
@@ -854,7 +1052,10 @@ render();
 });
 
 els.copyBtn.addEventListener("click", function(){
-if (!lastResult &&!lastWholesale){ flashCopy("先填完整再複製"); return;}
+if (!lastResult &&!lastWholesale &&
+!lastRetailSuggest &&!lastWholesaleSuggest){
+flashCopy("先填完整再複製"); return;
+}
 var r = lastResult;
 var cur = els.currency.value === "其他"? "外幣": els.currency.value;
 var lines = [];
@@ -874,6 +1075,14 @@ lines.push("LINE Pay 手續費（" + pctFmt(r.linepayPct) + "）：" + nt(r.line
 }
 lines.push("總成本：" + nt(r.totalCost));
 lines.push("淨利：" + nt(r.profit) + "（淨利率 " + pctFmt(r.margin) + "）");
+}
+if (lastRetailSuggest){
+var rs = lastRetailSuggest;
+lines.push("建議參考售價：" + nt(rs.total) +
+(rs.qty > 1? "（每件 " + nt(rs.each) + " × " + fmt(rs.qty) + " 件）": "") +
+"（目標利潤 " + pctFmt(rs.targetPct) + "，含國內運費" +
+(els.linepayOn.checked? "與 LINE Pay 手續費": "，不含 LINE Pay") +
+"，最終售價自己決定）");
 }
 if (lastWholesale){
 var w = lastWholesale;
@@ -896,6 +1105,15 @@ lines.push("LINE Pay 手續費（" + pctFmt(w.linepayPct) + "）：" + nt(w.line
 lines.push("批發總成本：" + nt(w.totalCost));
 lines.push("批發淨利：" + nt(w.profit) + "（每件 " + nt(w.profit / w.qty) +
 "，淨利率 " + pctFmt(w.margin) + "）");
+}
+if (lastWholesaleSuggest){
+var wsg = lastWholesaleSuggest;
+lines.push("建議參考批發價：每件 " + nt(wsg.each) + " × " + fmt(wsg.qty) +
+" 件 = " + nt(wsg.total) + "（目標利潤 " + pctFmt(wsg.targetPct) +
+"，含 LINE Pay 手續費" +
+(wholesaleShipMode === "separate"
+? "，國內運費另計": "與國內運費") +
+"，最終批發價自己決定）");
 }
 copyText(lines.join("\n"));
 });
