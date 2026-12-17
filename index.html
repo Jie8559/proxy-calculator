@@ -307,7 +307,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <div class="subtotal"><span id="packagingSubtotalLabel">包材費用合計</span><b id="packagingSubtotal">NT$0</b></div>
 </div>
 <div class="combined" aria-live="polite">
-<span class="combined-label"><span id="vendorIntlLabel">廠商成本＋國際運費</span><span class="combined-note" id="vendorIntlNote">商品台幣成本＋國際運費</span></span>
+<span class="combined-label"><span id="vendorIntlLabel">廠商成本＋國際運費＋包材費用</span><span class="combined-note" id="vendorIntlNote">商品台幣成本＋國際運費＋包材費用</span></span>
 <b id="vendorIntlTotal">—</b>
 </div>
 </section>
@@ -358,7 +358,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <span class="field-hint">淨利佔售價的 %，扣完成本、運費和手續費後</span>
 <span class="input-row"><input type="number" id="retailMarginPct" value="30" min="0" step="any" inputmode="decimal"><span class="unit">%</span></span>
 </label>
-<label class="field"><span id="priceFieldLabel">售價（這一單總價，含運費）</span>
+<label class="field"><span id="priceFieldLabel">售價（這一單總價，運費另計）</span>
 <span class="field-hint">你最後定的價格，可以自己改</span>
 <span class="input-row"><input type="number" class="price-input" id="sellingPrice" value="2580" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
 </label>
@@ -816,13 +816,12 @@ els.intlSubtotal.textContent = isFinite(intl)? nt(intl): "—";
 var vendorIntl = (isFinite(goods) && isFinite(intl) && isFinite(packaging))
 ? goods + intl + packaging: NaN;
 els.vendorIntlTotal.textContent = isFinite(vendorIntl)? nt(vendorIntl): "—";
-els.vendorIntlLabel.textContent = packaging > 0
-? "廠商成本＋國際運費＋包材費用": "廠商成本＋國際運費";
+els.vendorIntlLabel.textContent = "廠商成本＋國際運費＋包材費用";
 els.vendorIntlNote.textContent = isFinite(vendorIntl)
 ? "商品 " + nt(goods) + " ＋ 國際運費 " + nt(intl) +
-(packaging > 0? " ＋ 包材費用 " + nt(packaging): "") +
+" ＋ 包材費用 " + nt(packaging) +
 (isFinite(qty) && qty > 1? "（共 " + fmt(qty) + " 件，平均每件 " + nt(vendorIntl / qty) + "）": "")
-: "商品台幣成本＋國際運費" + (packaging > 0? "＋包材費用": "");
+: "商品台幣成本＋國際運費＋包材費用";
 
 var price = NaN;
 if (isFinite(priceInput) && isFinite(qty)){
