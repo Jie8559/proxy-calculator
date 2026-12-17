@@ -16,12 +16,12 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
+<meta name="description" content="填廠商給的台幣或外幣價格和現在匯率（台幣不用換匯），自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="代購計算工具" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:title" content="代購計算工具" />
-<meta property="og:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
+<meta property="og:description" content="填廠商給的台幣或外幣價格和現在匯率（台幣不用換匯），自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta property="og:url" content="https://jie8559.github.io/proxy-calculator/" />
 <meta property="og:image" content="https://jie8559.github.io/proxy-calculator/image.jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="代購計算工具：計算機圖示，外幣換算、廠商加成、國際運費、LINE Pay 手續費、批發試算" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="代購計算工具" />
-<meta name="twitter:description" content="填廠商給的外幣價格和現在匯率，自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
+<meta name="twitter:description" content="填廠商給的台幣或外幣價格和現在匯率（台幣不用換匯），自動算商品成本、國際運費、國內運費和 LINE Pay 手續費，馬上看這一單的淨利和淨利率；填想賺的利潤 %，還會反推零售與批發的建議參考價。" />
 <meta name="twitter:image" content="https://jie8559.github.io/proxy-calculator/image.jpeg" />
 <title>代購計算工具</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
 }
 input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+input:disabled{opacity:.55;cursor:not-allowed}
 .unit{flex:none;display:flex;align-items:center;padding:0 4px;color:var(--muted);font-size:13.5px;white-space:nowrap}
 .subtotal{margin-top:14px;background:var(--teal-soft);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
 .subtotal b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -210,7 +211,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <div class="wrap">
 <header class="top">
 <h1>代購計算工具</h1>
-<p>售價由你自己定。填廠商給的外幣價格、依幣別打現在匯率（廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費、廠商有收包材費用也一起加，再把國內運費和 LINE Pay 手續費都算進去，馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；第 4、5 步填想賺的利潤 %，會反推零售和批發的建議參考價（含 LINE Pay，國內運費依各區的另計／含運費設定），一鍵帶入後你再自己決定最終價格；第 4 步還會算同一商品零售買 2 件、3 件的多件優惠價（預設運費另計，可切換成含運費），批發淨利也一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
+<p>售價由你自己定。填廠商給的台幣或外幣價格、依幣別打現在匯率（選台幣就不用填匯率；廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費、廠商有收包材費用也一起加，再把國內運費和 LINE Pay 手續費都算進去，馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；第 4、5 步填想賺的利潤 %，會反推零售和批發的建議參考價（含 LINE Pay，國內運費依各區的另計／含運費設定），一鍵帶入後你再自己決定最終價格；第 4 步還會算同一商品零售買 2 件、3 件的多件優惠價（預設運費另計，可切換成含運費），批發淨利也一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
 </header>
 
 <div class="layout">
@@ -218,7 +219,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 
 <section class="card" aria-labelledby="h-goods">
 <h2 id="h-goods"><span class="step">1</span>商品（廠商給的價格）</h2>
-<p class="card-sub">外幣單價照廠商給的填，匯率依幣別打現在匯率；廠商有加成的話，倍率照廠商給的填。</p>
+<p class="card-sub">單價照廠商給的填；選台幣就不用填匯率，外幣依幣別打現在匯率；廠商有加成的話，倍率照廠商給的填。</p>
 <div class="grid">
 <label class="field full">商品名稱（選填，複製結果時會帶上）
 <span class="input-row"><input type="text" id="name" placeholder="例：MK 短夾" autocomplete="off"></span>
@@ -226,6 +227,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <label class="field">幣別
 <span class="input-row">
 <select id="currency">
+<option value="TWD">TWD 台幣</option>
 <option value="USD">USD 美金</option>
 <option value="JPY">JPY 日圓</option>
 <option value="KRW" selected>KRW 韓元</option>
@@ -241,7 +243,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <label class="field">數量
 <span class="input-row"><input type="number" id="qty" value="1" min="1" step="1" inputmode="numeric"><span class="unit">件</span></span>
 </label>
-<label class="field">外幣單價
+<label class="field"><span id="foreignPriceLabel">外幣單價</span>
 <span class="input-row"><input type="number" id="foreignPrice" value="50000" min="0" step="any" inputmode="decimal"><span class="unit" id="curUnit">KRW</span></span>
 </label>
 <label class="field">廠商加成倍率
@@ -495,7 +497,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 var $ = function(id){ return document.getElementById(id);};
 var els = {
 name:$("name"), currency:$("currency"), qty:$("qty"),
-foreignPrice:$("foreignPrice"), rate:$("rate"), curUnit:$("curUnit"),
+foreignPrice:$("foreignPrice"), foreignPriceLabel:$("foreignPriceLabel"), rate:$("rate"), curUnit:$("curUnit"),
 multiplier:$("multiplier"),
 rateLabel:$("rateLabel"), rateHint:$("rateHint"), rateUnit:$("rateUnit"),
 goodsSubtotal:$("goodsSubtotal"), goodsSubtotalLabel:$("goodsSubtotalLabel"),
@@ -602,7 +604,7 @@ btns[i].setAttribute("aria-pressed", pressed? "true": "false");
 function deliveryLabel(){
 return {home:"宅配", store:"7-11 店到店", free:"免運／自取", custom:"自訂"}[deliveryMode];
 }
-var currencyNames = {USD:"美金", JPY:"日圓", KRW:"韓元", CNY:"人民幣",
+var currencyNames = {TWD:"台幣", USD:"美金", JPY:"日圓", KRW:"韓元", CNY:"人民幣",
 EUR:"歐元", HKD:"港幣", GBP:"英鎊", AUD:"澳幣", "其他":"外幣"};
 function curName(){ return currencyNames[els.currency.value] || "外幣";}
 function fmtRate(n){
@@ -613,6 +615,7 @@ return n.toLocaleString("zh-TW",{maximumFractionDigits:4});
    美金、人民幣等用「1 外幣換多少台幣」（乘法），打現在匯率比較直覺。
    example 只是填法範例，不是即時匯率。 */
 var rateConfig = {
+TWD:{divide:false, example:"1"},
 USD:{divide:false, example:"31.5"},
 JPY:{divide:true, example:"5"},
 KRW:{divide:true, example:"40"},
@@ -624,7 +627,16 @@ AUD:{divide:false, example:"20"},
 "其他":{divide:false, example:""}
 };
 function rateCfg(){ return rateConfig[els.currency.value] || rateConfig["其他"];}
+function isTWD(){ return els.currency.value === "TWD";}
 function goodsFormula(foreign, multiplier, rate, qty){
+if (isTWD()){
+var tw = "NT$ " + fmt(foreign);
+if (isFinite(multiplier) && Math.abs(multiplier - 1) > 0.000001){
+tw += " × " + fmtRate(multiplier);
+}
+if (qty > 1) tw += " × " + fmt(qty) + " 件";
+return tw;
+}
 var cur = els.currency.value === "其他"? "外幣": els.currency.value;
 var s = cur + " " + fmt(foreign);
 if (isFinite(multiplier) && Math.abs(multiplier - 1) > 0.000001){
@@ -702,14 +714,21 @@ function render(){
 var qty = num(els.qty);
 var foreign = num(els.foreignPrice);
 var multiplier = num(els.multiplier);
-var rate = num(els.rate);
+var rate = isTWD()? 1: num(els.rate);
 var linepayPct = els.linepayOn.checked? num(els.linepayPct): 0;
 var domesticRaw = num(els.domesticFee);
 var priceInput = num(els.sellingPrice);
 
 var cfg = rateCfg();
-els.curUnit.textContent = els.currency.value === "其他"? "外幣": els.currency.value;
-if (cfg.divide){
+els.curUnit.textContent = isTWD()? "NT$":
+els.currency.value === "其他"? "外幣": els.currency.value;
+els.foreignPriceLabel.textContent = isTWD()? "台幣單價": "外幣單價";
+els.rate.disabled = isTWD();
+if (isTWD()){
+els.rateUnit.textContent = "—";
+els.rateLabel.textContent = "匯率（台幣不用換匯）";
+els.rateHint.textContent = "廠商直接給台幣價，不用填匯率，以 1 計算";
+} else if (cfg.divide){
 els.rateUnit.textContent = els.curUnit.textContent;
 els.rateLabel.textContent = "匯率（1 台幣換多少" + curName() + "）";
 els.rateHint.textContent = "打現在匯率，例：1 台幣 = " + cfg.example + " " + curName() + "，就填 " + cfg.example;
@@ -720,7 +739,7 @@ els.rateHint.textContent = cfg.example
 ? "打現在匯率，例：1 " + curName() + " = " + cfg.example + " 台幣，就填 " + cfg.example
 : "打現在匯率，填 1 外幣可以換到的台幣金額";
 }
-els.rate.placeholder = cfg.example? "例：" + cfg.example: "打現在匯率";
+els.rate.placeholder = isTWD()? "1": cfg.example? "例：" + cfg.example: "打現在匯率";
 
 var goods = NaN;
 if (isFinite(qty) && isFinite(foreign) && isFinite(multiplier) && multiplier > 0 &&
@@ -815,7 +834,7 @@ els.retailSuggestNote.textContent =
 ? "填想賺的利潤 %，這裡就會反推建議參考售價。"
 : isFinite(linepayPct) && retailTarget + linepayPct >= 100
 ? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出參考價。"
-: "先把商品價格、匯率、國際運費和國內運費填完整，才算得出參考價。";
+: "先把商品價格、國際運費和國內運費填完整，才算得出參考價。";
 }
 
 /* 零售多件優惠價：每件到手成本（商品＋國際運費分攤）× 件數，
@@ -859,8 +878,8 @@ noteEl.textContent = !isFinite(retailTarget) || retailTarget < 0
 : isFinite(linepayPct) && retailTarget + linepayPct >= 100
 ? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出建議價。"
 : bundleSeparate
-? "先把商品價格、匯率和國際運費填完整，才算得出建議價。"
-: "先把商品價格、匯率、國際運費和國內運費填完整，才算得出建議價。";
+? "先把商品價格和國際運費填完整，才算得出建議價。"
+: "先把商品價格、國際運費和國內運費填完整，才算得出建議價。";
 applyBtn.disabled = true;
 }
 var finalPrice = num(input);
@@ -976,7 +995,7 @@ els.wholesaleSuggestNote.textContent =
 ? "填批發數量（至少 1 件），才算得出建議參考批發價。"
 : wholesaleShipMode!== "separate" &&!isFinite(wFeeRaw)
 ? "批發價含運費的話，先填批發國內運費，才算得出參考價。"
-: "先把上面的商品價格、匯率、國際運費和 LINE Pay 手續費 % 填完整，才算得出參考價。";
+: "先把上面的商品價格、國際運費和 LINE Pay 手續費 % 填完整，才算得出參考價。";
 }
 syncMarginChips();
 if (!isFinite(wQty) ||!isFinite(wPriceEach)){
@@ -986,7 +1005,7 @@ wsHint = "批發數量至少 1 件。";
 } else if (wPriceEach <= 0){
 wsHint = "每件批發價要大於 0 才能算批發淨利率。";
 } else if (!isFinite(goods) ||!isFinite(intl) ||!isFinite(packaging) ||!isFinite(qty) || qty < 1){
-wsHint = "先把上面的商品價格、匯率、國際運費和包材費用填完整，批發淨利才算得出來。";
+wsHint = "先把上面的商品價格、國際運費和包材費用填完整，批發淨利才算得出來。";
 } else if (!isFinite(wLinepayPct)){
 wsHint = "先填第 3 步的 LINE Pay 手續費 %，批發一律要扣手續費。";
 } else if (wholesaleShipMode!== "separate" &&!isFinite(wFeeRaw)){
@@ -1009,7 +1028,7 @@ totalCost:wTotalCost, profit:wProfit, margin:wProfit / wRevenue * 100};
 lastWholesale = ws;
 
 var err = "";
-if (isFinite(rate) && rate <= 0){
+if (!isTWD() && isFinite(rate) && rate <= 0){
 err = "匯率要大於 0，照欄位標示的填法打現在匯率。";
 } else if (isFinite(multiplier) && multiplier <= 0){
 err = "廠商加成倍率要大於 0，照廠商給的倍率填（例如 1.05、1.1），沒加成就填 1。";
@@ -1017,7 +1036,7 @@ err = "廠商加成倍率要大於 0，照廠商給的倍率填（例如 1.05、
 err = "包材費用不能是負數，廠商有收才填，沒有就留空。";
 } else if (!isFinite(goods) ||!isFinite(intl) ||!isFinite(packaging) ||!isFinite(domestic) ||
 !isFinite(linepayPct) ||!isFinite(price)){
-err = "請把商品價格、匯率、國際運費、國內運費和你的售價填完整。";
+err = "請把商品價格、國際運費、國內運費和你的售價填完整。";
 } else if (qty < 1){
 err = "數量至少 1 件。";
 } else if (price <= 0){
@@ -1121,7 +1140,7 @@ var prevCurrency = els.currency.value;
 els.currency.addEventListener("change", function(){
 rateByCurrency[prevCurrency] = els.rate.value;
 prevCurrency = els.currency.value;
-els.rate.value = rateByCurrency[prevCurrency] || "";
+els.rate.value = isTWD()? "1": (rateByCurrency[prevCurrency] || "");
 render();
 });
 
@@ -1289,8 +1308,9 @@ flashApply(els.applyWholesaleSuggest, "已帶入 ✓");
 
 els.clearBtn.addEventListener("click", function(){
 els.name.value = ""; els.qty.value = 1;
-els.foreignPrice.value = ""; els.multiplier.value = 1; els.rate.value = "";
-rateByCurrency[els.currency.value] = "";
+els.foreignPrice.value = ""; els.multiplier.value = 1;
+els.rate.value = isTWD()? "1": "";
+rateByCurrency[els.currency.value] = els.rate.value;
 els.weight.value = ""; els.shipPerKg.value = ""; els.intlTotal.value = "";
 els.packagingFee.value = ""; packagingMode = "each";
 var packagingBtns = els.packagingSeg.querySelectorAll("button");
