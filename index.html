@@ -230,7 +230,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <div class="wrap">
 <header class="top">
 <h1>代購計算工具</h1>
-<p>售價由你自己定。填廠商給的台幣或外幣價格、依幣別打現在匯率（選台幣就不用填匯率；廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費、廠商有收包材費用也一起加，再把國內運費和 LINE Pay 手續費都算進去（LINE Pay 手續費開關預設開啟：零售客的手續費含在應付總額裡、以含運費應付總額為基準；批發客的手續費一律完全外加（外加金額＝（批發總額＋運費）×手續費%÷（1－手續費%），應付總額×手續費% 正好等於外加金額，你一毛都不吸收），不扣你的淨利；明細都會顯示要付的手續費金額，需要時可自行關閉），馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；第 4、5 步填想賺的利潤 %，會反推零售和批發的建議參考價（零售建議價含 LINE Pay 手續費；批發建議價不含手續費，手續費另外外加），一鍵帶入後你再自己決定最終價格；買 1 組（單件零售）預設運費另計：第 3 步開關開啟時售價和建議價都不含國內運費，運費另外列給客人付，關閉開關才改成單件售價含運費；第 4 步買 2 件、3 件的多入組合則同時列出兩種報法——「運費另計價＋運費＝應付」和「含運總價」，報價時兩種都能給客人看；批發淨利也一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
+<p>售價由你自己定。填廠商給的台幣或外幣價格、依幣別打現在匯率（選台幣就不用填匯率；廠商有加成的話，倍率照廠商給的填，不限多少）、依重量算國際運費、廠商有收包材費用也一起加，再把國內運費和 LINE Pay 手續費都算進去（LINE Pay 手續費開關預設開啟：零售客的手續費可以切換「內含」或「外加」——內含時含在應付總額裡、以含運費應付總額為基準、扣你的淨利；外加時完全外加（外加金額＝（售價＋運費）×手續費%÷（1－手續費%），應付總額×手續費% 正好等於外加金額，你一毛都不吸收、不扣淨利）；批發客的手續費一律完全外加，不扣你的淨利；明細裡運費一列、LINE Pay 手續費單獨一列顯示金額，不混在同一欄，需要時可自行關閉手續費開關），馬上看這一單的總成本、淨利金額和淨利率（佔售價百分比）；第 4、5 步填想賺的利潤 %，會反推零售和批發的建議參考價（零售建議價依內含／外加開關：內含時含手續費、外加時不含手續費另外外加；批發建議價不含手續費，手續費另外外加），一鍵帶入後你再自己決定最終價格；買 1 組（單件零售）預設運費另計：第 3 步開關開啟時售價和建議價都不含國內運費，運費另外列給客人付，關閉開關才改成單件售價含運費；第 4 步買 2 件、3 件的多入組合則同時列出兩種報法——「運費另計價＋運費＝應付」和「含運總價」，報價時兩種都能給客人看；批發淨利也一起算出來。畫面先放了範例數字，直接改成你的即可。</p>
 </header>
 
 <div class="layout">
@@ -326,7 +326,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 
 <section class="card" aria-labelledby="h-domestic">
 <h2 id="h-domestic"><span class="step">3</span>國內運費與 LINE Pay</h2>
-<p class="card-sub">國內運費算這一單一次，不乘數量。宅配最少以 NT$120 計算。LINE Pay 手續費開關預設開啟：零售客的手續費含在應付總額裡（以含運費應付總額為基準，計入淨利和建議價）；批發客的手續費一律完全外加（外加金額＝（批發總額＋運費）×手續費%÷（1－手續費%），應付總額×手續費% 正好等於外加金額，你一毛都不吸收、不扣淨利，建議批發價也不含手續費）。明細都會顯示要付的手續費金額，需要時可自行關閉，關閉後零售不扣、批發不外加。</p>
+<p class="card-sub">國內運費算這一單一次，不乘數量。宅配最少以 NT$120 計算。LINE Pay 手續費開關預設開啟：零售客的手續費可以切換「內含」或「外加」——內含時含在應付總額裡（以含運費應付總額為基準，計入淨利和建議價）；外加時完全外加（外加金額＝（售價＋運費）×手續費%÷（1－手續費%），應付總額×手續費% 正好等於外加金額，你一毛都不吸收、不扣淨利，建議價也不含手續費），單件和多入組合都套用。批發客的手續費一律完全外加、不扣淨利，建議批發價也不含手續費。明細裡運費一列、LINE Pay 手續費單獨一列，不混在同一欄；手續費開關需要時可自行關閉，關閉後零售不扣、批發不外加。</p>
 <div class="seg" role="group" aria-label="配送方式" id="deliverySeg">
 <button type="button" data-mode="home" aria-pressed="true">宅配</button>
 <button type="button" data-mode="store" aria-pressed="false">7-11 店到店</button>
@@ -337,18 +337,26 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <label class="field">國內運費
 <span class="input-row"><input type="number" id="domesticFee" value="120" min="0" step="any" inputmode="decimal"><span class="unit">NT$</span></span>
 </label>
-<label class="field">LINE Pay 手續費（零售含入、批發外加）
-<span class="field-hint">零售以應付總額（含運費）為基準、含在總額裡；批發完全外加：外加金額＝（批發總額＋運費）×%÷（1－%），另外加給批發客付，你一毛都不吸收</span>
+<label class="field">LINE Pay 手續費（零售內含／外加可切換、批發外加）
+<span class="field-hint">零售內含：以應付總額（含運費）為基準、含在總額裡；零售外加與批發外加：完全外加，外加金額＝（售價／批發總額＋運費）×%÷（1－%），另外加給客人付，你一毛都不吸收</span>
 <span class="input-row"><input type="number" id="linepayPct" value="2.31" min="0" step="any" inputmode="decimal"><span class="unit">%（佔應付總額）</span></span>
 </label>
 </div>
 <div class="warn" id="homeWarn">宅配運費最少 NT$120，你填的金額低於 120，計算時已自動以 NT$120 計。</div>
 <div class="toggle-row">
 <div>
-<div class="t-label">計算 LINE Pay 手續費（零售含入、批發外加）</div>
-<div class="t-hint">預設開啟：零售手續費含在應付總額裡（應付總額 × %，扣淨利）；批發手續費一律完全外加（外加金額＝（批發總額＋運費）×%÷（1－%），應付總額×% 正好等於外加金額，批發客另外付，你一毛都不吸收、不扣淨利）；需要時可自行關閉，關閉後零售不扣、批發不外加（例如收現金／轉帳）</div>
+<div class="t-label">計算 LINE Pay 手續費（零售內含／外加可切換、批發外加）</div>
+<div class="t-hint">預設開啟：零售手續費依下面開關切換內含或外加；批發手續費一律完全外加（批發客另外付，你一毛都不吸收、不扣淨利）；需要時可自行關閉，關閉後零售不扣、批發不外加（例如收現金／轉帳）</div>
 </div>
-<input type="checkbox" class="switch" id="linepayOn" checked aria-label="計算 LINE Pay 手續費（零售含入、批發外加）">
+<input type="checkbox" class="switch" id="linepayOn" checked aria-label="計算 LINE Pay 手續費（零售內含／外加可切換、批發外加）">
+</div>
+<div style="margin-top:16px">
+<div class="t-label">零售 LINE Pay 手續費：內含／外加</div>
+<div class="t-hint" id="retailLinepayModeHint">內含：手續費含在商品價格／應付總額裡，扣你的淨利，建議價含手續費。外加：手續費單獨一列完全外加給零售客付（應付總額＝售價＋運費＋手續費外加），不扣你的淨利，建議價不含手續費。單件和多入組合都套用；批發維持完全外加不變。</div>
+<div class="seg" role="group" aria-label="零售 LINE Pay 手續費內含或外加" id="retailLinepaySeg">
+<button type="button" data-mode="included" aria-pressed="true">手續費內含</button>
+<button type="button" data-mode="added" aria-pressed="false">手續費外加</button>
+</div>
 </div>
 <div class="toggle-row">
 <div>
@@ -361,14 +369,14 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 
 <section class="card" aria-labelledby="h-price">
 <h2 id="h-price"><span class="step">4</span>你的售價（一般客人）</h2>
-<p class="card-sub">先填想賺的利潤 %，工具會依成本、LINE Pay 手續費（開關開啟時以應付總額計入）和第 3 步「運費另計」開關反推建議參考售價；帶入後可以再改，最終售價由你決定。</p>
+<p class="card-sub">先填想賺的利潤 %，工具會依成本、LINE Pay 手續費（依第 3 步內含／外加開關：內含時以應付總額計入建議價，外加時建議價不含手續費、手續費另外完全外加）和第 3 步「運費另計」開關反推建議參考售價；帶入後可以再改，最終售價由你決定。</p>
 <div class="seg" role="group" aria-label="售價填法" id="priceModeSeg">
 <button type="button" data-mode="total" aria-pressed="true">這一單總價</button>
 <button type="button" data-mode="each" aria-pressed="false">每件售價</button>
 </div>
 <div class="grid" style="margin-top:14px">
 <label class="field">想賺的利潤 %
-<span class="field-hint">淨利佔售價的 %，扣完成本、運費和手續費（以含運費應付總額計）後</span>
+<span class="field-hint">淨利佔售價的 %，扣完成本、運費和手續費（內含時扣、外加時不扣）後</span>
 <span class="input-row"><input type="number" id="retailMarginPct" value="30" min="0" step="any" inputmode="decimal"><span class="unit">%</span></span>
 </label>
 <label class="field"><span id="priceFieldLabel">售價（這一單總價，運費另計）</span>
@@ -396,12 +404,12 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 <div class="retail-summary" aria-label="零售售價與運費">
 <div class="rs-row"><span id="retailPriceRowLabel">你的售價（運費另計）</span><b id="retailPriceRowAmt">—</b></div>
 <div class="rs-row rs-ship-row"><span id="retailShipRowLabel">國內運費（運費另計，客人另外付）</span><b id="retailShipRowAmt">—</b></div>
+<div class="rs-row rs-fee-row"><span id="retailLinepayLabel">LINE Pay 手續費（內含，已含在應付總額裡）</span><b id="retailLinepayAmt">—</b></div>
 <div class="rs-row rs-payable-row"><span id="retailPayableLabel">客人應付總額（售價＋運費）</span><b id="retailPayableAmt">—</b></div>
-<div class="rs-row rs-fee-row"><span id="retailLinepayLabel">其中 LINE Pay 手續費（客人要付，已含在應付總額裡）</span><b id="retailLinepayAmt">—</b></div>
 </div>
 <div class="bundle">
 <h3>零售多件優惠價（同一商品買多件）</h3>
-<p class="bundle-hint">買 2 件、3 件各多少：每組同時列出兩種報法——「運費另計價＋國內運費＝客人應付」和「含運總價」（同一個應付金額，直接報含運就是這個數字），運費只算一次。建議價用上面想賺的利潤 % 反推運費另計價，再加運費得到含運總價；你定的運費另計優惠價會先自動帶建議價，可以自己改成好記的數字，含運總價、淨利和比單買省多少都會即時算；LINE Pay 手續費以含運費的應付總額為基準，兩種報法淨利相同。</p>
+<p class="bundle-hint">買 2 件、3 件各多少：每組同時列出兩種報法——「運費另計價＋國內運費＝客人應付」和「含運總價」（同一個應付金額，直接報含運就是這個數字），運費只算一次。建議價用上面想賺的利潤 % 反推運費另計價，再加運費得到含運總價；你定的運費另計優惠價會先自動帶建議價，可以自己改成好記的數字，含運總價、淨利和比單買省多少都會即時算；LINE Pay 手續費單獨一列、不跟運費混在同一欄，依第 3 步開關切換：內含時以含運費的應付總額為基準含在總額裡、扣淨利；外加時完全外加（應付總額＝優惠價＋運費＋手續費外加）、不扣淨利，建議價也不含手續費。兩種報法淨利相同。</p>
 <div class="bundle-row">
 <div class="bundle-head">
 <span class="bundle-qty">2 件</span>
@@ -431,7 +439,7 @@ footer.note{color:var(--muted);font-size:12.5px;margin:4px 2px 0}
 
 <section class="card" aria-labelledby="h-wholesale">
 <h2 id="h-wholesale"><span class="step step-amber">5</span>算給批發客（選填）</h2>
-<p class="card-sub">先填批發數量和想賺的利潤 %，工具會依每件成本（商品＋國際運費）反推建議參考批發價；帶入後可以再改，最終批發價由你決定。批發的 LINE Pay 手續費一律完全外加（用第 3 步填的 %：外加金額＝（批發總額＋運費）×%÷（1－%），應付總額×% 正好等於外加金額，另外加給批發客付，你一毛都不吸收，不含在批發價和建議價裡、不扣你的淨利）；零售客則含在售價裡。開關在第 3 步，預設開啟，關閉時批發不外加。</p>
+<p class="card-sub">先填批發數量和想賺的利潤 %，工具會依每件成本（商品＋國際運費）反推建議參考批發價；帶入後可以再改，最終批發價由你決定。批發的 LINE Pay 手續費一律完全外加（用第 3 步填的 %：外加金額＝（批發總額＋運費）×%÷（1－%），應付總額×% 正好等於外加金額，另外加給批發客付，你一毛都不吸收，不含在批發價和建議價裡、不扣你的淨利）；零售客則依第 3 步開關切換內含／外加。手續費總開關在第 3 步，預設開啟，關閉時批發不外加。</p>
 <div class="grid">
 <label class="field">批發數量
 <span class="input-row"><input type="number" id="wholesaleQty" value="3" min="1" step="1" inputmode="numeric"><span class="unit">件</span></span>
@@ -542,6 +550,7 @@ packagingLabel:$("packagingLabel"), packagingSubtotal:$("packagingSubtotal"),
 packagingSubtotalLabel:$("packagingSubtotalLabel"),
 deliverySeg:$("deliverySeg"), domesticFee:$("domesticFee"), homeWarn:$("homeWarn"),
 linepayPct:$("linepayPct"), linepayOn:$("linepayOn"),
+retailLinepaySeg:$("retailLinepaySeg"),
 shippingSeparateOn:$("shippingSeparateOn"),
 retailPriceRowLabel:$("retailPriceRowLabel"), retailPriceRowAmt:$("retailPriceRowAmt"),
 retailShipRowLabel:$("retailShipRowLabel"), retailShipRowAmt:$("retailShipRowAmt"),
@@ -595,6 +604,13 @@ var lastBundles = [];
    顯示「運費另計價＋運費＝應付」與「含運總價」兩種報法。 */
 /* 包材費用：廠商有收才填，留空以 0 計；可填每件或這一單總額。 */
 var packagingMode = "each";
+/* 零售 LINE Pay 手續費內含／外加（第 3 步切換，預設內含）：
+   內含 = 手續費含在應付總額裡、扣淨利、建議價含手續費；
+   外加 = 完全外加（外加金額＝（售價＋運費）×%÷（1－%），
+   應付總額×% 正好等於外加金額，她不吸收）、不扣淨利、
+   建議價不含手續費。單件與多入組合都套用；批發維持完全外加。
+   明細裡運費一列、LINE Pay 手續費單獨一列，不混在同一欄。 */
+var retailLinepayMode = "included";
 
 function num(el){
 var v = parseFloat(el.value);
@@ -738,7 +754,7 @@ rows += wrow(ws.packaging > 0? "廠商成本＋國際運費＋包材費用": "�
 rows += wrow("國內運費", wholesaleShipLabel() +
 (ws.shipMode === "separate"
 ? (isFinite(ws.separateFee)
-? " " + nt(ws.separateFee) + "（批發客另外付，運費本身不扣淨利" + (els.linepayOn.checked? "，手續費完全外加，一毛都不吸收": "") + "）"
+? " " + nt(ws.separateFee) + "（批發客另外付，不扣你的淨利）"
 : "（批發客另外付，不扣你的淨利）")
 : (ws.homeFloorApplied? "（填 " + nt(ws.feeRaw) + "，以最少 120 計）": "（已含在批發價裡）")),
 ws.shipMode === "separate"
@@ -768,10 +784,15 @@ var qty = num(els.qty);
 var foreign = num(els.foreignPrice);
 var multiplier = num(els.multiplier);
 var rate = isTWD()? 1: num(els.rate);
-/* LINE Pay 開關預設開啟：零售手續費含在應付總額裡（以含運費
-   應付總額為基準、扣淨利）；批發手續費一律外加（以批發總額＋運費
-   為基準、批發客另外付、不扣淨利）。關閉後零售不扣、批發不外加。 */
+/* LINE Pay 總開關預設開啟：零售手續費依內含／外加開關——
+   內含時含在應付總額裡（以含運費應付總額為基準、扣淨利），
+   外加時完全外加（客人另外付、不扣淨利）；批發手續費一律
+   完全外加。總開關關閉後零售不扣、批發不外加。
+   retailFeePct 是要扣進零售淨利／建議價的手續費 %：
+   外加時為 0（手續費另外外加，不扣淨利）。 */
 var linepayPct = els.linepayOn.checked? num(els.linepayPct): 0;
+var retailFeeAdded = els.linepayOn.checked && retailLinepayMode === "added";
+var retailFeePct = retailFeeAdded? 0: linepayPct;
 var domesticRaw = num(els.domesticFee);
 var priceInput = num(els.sellingPrice);
 
@@ -863,49 +884,80 @@ var retailSeparate = els.shippingSeparateOn.checked;
 els.priceFieldLabel.textContent = priceMode === "each"
 ? "每件售價（" + (retailSeparate? "運費另計": "含運費分攤") + "）"
 : "售價（這一單總價，" + (retailSeparate? "運費另計": "含運費") + "）";
+/* 零售明細分開列：售價一列、運費一列、LINE Pay 手續費單獨一列、
+   應付總額一列，不把手續費跟運費混在同一欄。
+   內含：應付 = 售價（＋運費另計），手續費 = 應付 × %，已含在裡面。
+   外加：手續費完全外加 =（售價＋運費）× % ÷（1 − %），
+   應付 = 售價＋運費＋手續費外加，應付 × % 正好等於外加金額。 */
+var retailFeeBase = retailSeparate
+? (isFinite(price) && isFinite(domestic)? price + domestic: NaN)
+: price;
+var retailFeeAmt = !els.linepayOn.checked? 0
+: retailFeeAdded? wholesaleLinepayFee(retailFeeBase, linepayPct)
+: (isFinite(retailFeeBase) && isFinite(linepayPct)
+? retailFeeBase * linepayPct / 100: NaN);
+var retailPayable = isFinite(retailFeeBase)
+? retailFeeBase + (retailFeeAdded && isFinite(retailFeeAmt)? retailFeeAmt: 0)
+: NaN;
 els.retailPriceRowLabel.textContent = "你的售價（" +
 (retailSeparate? "運費另計": "含運費") + "）";
 els.retailPriceRowAmt.textContent = isFinite(price)? nt(price): "—";
 if (retailSeparate){
 els.retailShipRowLabel.textContent = "國內運費（運費另計，客人另外付）";
 els.retailShipRowAmt.textContent = isFinite(domestic)? "+ " + nt(domestic): "—";
-els.retailPayableLabel.textContent = "客人應付總額（售價＋運費）";
-els.retailPayableAmt.textContent = isFinite(price) && isFinite(domestic)
-? nt(price + domestic): "—";
 } else {
 els.retailShipRowLabel.textContent = "國內運費（已含在售價裡）";
 els.retailShipRowAmt.textContent = isFinite(domestic)? nt(domestic): "—";
-els.retailPayableLabel.textContent = "客人應付總額（已含運費）";
-els.retailPayableAmt.textContent = isFinite(price)? nt(price): "—";
 }
-/* 明細直接顯示客人要付的 LINE Pay 手續費金額：已含在應付總額裡，
-   不另外再加到客人應付上，計算淨利時才從收入扣掉。 */
-var retailPayablePreview = retailSeparate
-? (isFinite(price) && isFinite(domestic)? price + domestic: NaN)
-: price;
-if (els.linepayOn.checked){
-els.retailLinepayLabel.textContent =
-"其中 LINE Pay 手續費（客人要付，已含在應付總額裡" +
-(isFinite(linepayPct)? "，" + pctFmt(linepayPct) + " × 應付總額": "") + "）";
-els.retailLinepayAmt.textContent =
-isFinite(retailPayablePreview) && isFinite(linepayPct)
-? nt(retailPayablePreview * linepayPct / 100): "—";
-} else {
+if (!els.linepayOn.checked){
 els.retailLinepayLabel.textContent = "LINE Pay 手續費（開關已關，客人不用付）";
 els.retailLinepayAmt.textContent = "未計入";
+} else if (retailFeeAdded){
+els.retailLinepayLabel.textContent =
+"LINE Pay 手續費外加（客人另外付，不扣你的淨利、一毛都不吸收" +
+(isFinite(linepayPct)? "，外加金額＝（售價＋運費）×" + pctFmt(linepayPct) +
+"÷（1－" + pctFmt(linepayPct) + "）": "") + "）";
+els.retailLinepayAmt.textContent = isFinite(retailFeeAmt)? "+ " + nt(retailFeeAmt): "—";
+} else {
+els.retailLinepayLabel.textContent =
+"LINE Pay 手續費內含（已含在應付總額裡" +
+(isFinite(linepayPct)? "，" + pctFmt(linepayPct) + " × 應付總額": "") + "）";
+els.retailLinepayAmt.textContent = isFinite(retailFeeAmt)? nt(retailFeeAmt): "—";
 }
+els.retailPayableLabel.textContent = retailFeeAdded
+? (retailSeparate
+? "客人應付總額（售價＋運費＋手續費外加）"
+: "客人應付總額（售價含運費＋手續費外加）")
+: (retailSeparate
+? "客人應付總額（售價＋運費）"
+: "客人應付總額（已含運費）");
+els.retailPayableAmt.textContent = isFinite(retailPayable) &&
+!(retailFeeAdded &&!isFinite(retailFeeAmt))
+? nt(retailPayable): "—";
 
 /* 零售建議參考價：運費另計開啟時不含國內運費，關閉時含國內運費；
-   LINE Pay 開關開啟時計入，手續費以含運費的應付總額為基準。 */
+   手續費內含時計入建議價（以含運費的應付總額為基準），
+   外加時建議價不含手續費，手續費完全外加另外列。 */
 var retailTarget = num(els.retailMarginPct);
 lastRetailSuggest = suggestPrice(
 goods + intl + packaging + (retailSeparate? 0: domestic), qty,
-retailTarget, linepayPct, retailSeparate? domestic: 0);
+retailTarget, retailFeePct, retailSeparate? domestic: 0);
 if (lastRetailSuggest){
 lastRetailSuggest.shippingSeparate = retailSeparate;
 lastRetailSuggest.shipping = domestic;
-lastRetailSuggest.payable = retailSeparate && isFinite(domestic)
-? lastRetailSuggest.total + domestic: lastRetailSuggest.total;
+lastRetailSuggest.feeAdded = retailFeeAdded;
+lastRetailSuggest.feeBase = retailSeparate && isFinite(domestic)
+? lastRetailSuggest.total + domestic
+: retailSeparate? NaN: lastRetailSuggest.total;
+lastRetailSuggest.linepayFee = !els.linepayOn.checked? 0
+: retailFeeAdded? wholesaleLinepayFee(lastRetailSuggest.feeBase, linepayPct)
+: (isFinite(lastRetailSuggest.feeBase) && isFinite(linepayPct)
+? lastRetailSuggest.feeBase * linepayPct / 100: NaN);
+lastRetailSuggest.payable = isFinite(lastRetailSuggest.feeBase) &&
+!(retailFeeAdded &&!isFinite(lastRetailSuggest.linepayFee))
+? lastRetailSuggest.feeBase +
+(retailFeeAdded? lastRetailSuggest.linepayFee: 0)
+: NaN;
 }
 if (lastRetailSuggest){
 els.retailSuggestPrice.textContent = nt(priceMode === "each"
@@ -920,14 +972,21 @@ els.retailSuggestNote.textContent =
 : "這一單總價") +
 (retailSeparate
 ? "，運費另計" + (isFinite(domestic)
-? "（國內運費 " + nt(domestic) + "，客人另外付，應付總額 " +
-nt(lastRetailSuggest.total + domestic) + "）"
+? "（國內運費 " + nt(domestic) + "，客人另外付）"
 : "（客人另外付國內運費）")
 : "，含國內運費") +
-(els.linepayOn.checked? (retailSeparate? "，含 LINE Pay 手續費（以應付總額計）": "與 LINE Pay 手續費（以應付總額計）") +
-(isFinite(lastRetailSuggest.payable) && isFinite(linepayPct)
-? "，其中客人要付的手續費 " + nt(lastRetailSuggest.payable * linepayPct / 100): "")
-: "，不含 LINE Pay（開關已關）") +
+(!els.linepayOn.checked? "，不含 LINE Pay（開關已關）"
+: retailFeeAdded
+? "，LINE Pay 手續費完全外加" +
+(isFinite(lastRetailSuggest.linepayFee)
+? " " + nt(lastRetailSuggest.linepayFee) +
+"（客人另外付，不含在建議價裡、不扣你的淨利、一毛都不吸收）"
+: "（先填國內運費，外加金額才算得出來）")
+: (retailSeparate? "，含 LINE Pay 手續費內含（以應付總額計）": "與 LINE Pay 手續費內含（以應付總額計）") +
+(isFinite(lastRetailSuggest.linepayFee)
+? "，其中手續費 " + nt(lastRetailSuggest.linepayFee): "")) +
+(isFinite(lastRetailSuggest.payable)
+? "，客人應付總額 " + nt(lastRetailSuggest.payable): "") +
 "；已進位到十位數，帶入後淨利率約 " +
 pctFmt(lastRetailSuggest.actualMargin) +
 "。參考用，最終售價由你決定。";
@@ -938,21 +997,21 @@ els.applyRetailSuggest.disabled = true;
 els.retailSuggestNote.textContent =
 !isFinite(retailTarget) || retailTarget < 0
 ? "填想賺的利潤 %，這裡就會反推建議參考售價。"
-: isFinite(linepayPct) && retailTarget + linepayPct >= 100
+: isFinite(retailFeePct) && retailTarget + retailFeePct >= 100
 ? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出參考價。"
 : retailSeparate
-? "先把商品價格、國際運費和國內運費填完整，才算得出參考價（手續費以含運費應付總額計）。"
+? "先把商品價格、國際運費和國內運費填完整，才算得出參考價。"
 : "先把商品價格、國際運費和國內運費填完整，才算得出參考價。";
 }
 
 /* 零售多入組合（買 2 件、3 件）：永遠同時列兩種報法，不受第 3 步
    單件運費開關影響。運費另計價用零售利潤 % 反推（不含國內運費，
-   運費由客人另外付）；含運總價 = 運費另計價 + 國內運費（只算一次），
-   就是客人應付金額，兩種報法客人付的總額相同。
-   LINE Pay 手續費以含運費的應付總額為基準（應付總額 × %），
-   兩種報法客人付的總額相同、手續費相同，淨利也相同：
-   淨利 = 運費另計價 − 到手成本 − 手續費（應付總額 × %）
-        = 含運總價 − 到手成本 − 國內運費 − 手續費。 */
+   運費由客人另外付）；含運總價 = 運費另計價 + 國內運費（只算一次）。
+   LINE Pay 手續費單獨一列、不跟運費混在同一欄，依內含／外加開關：
+   內含時手續費 = 含運費應付總額 × %，含在總額裡、扣淨利，
+   建議價含手續費；外加時手續費完全外加 =
+   （優惠價＋運費）× % ÷（1 − %），應付 = 優惠價＋運費＋手續費外加，
+   不扣淨利，建議價不含手續費。兩種報法淨利相同。 */
 var perItemLanded = (isFinite(goods) && isFinite(intl) && isFinite(packaging) && isFinite(qty) && qty >= 1)
 ? (goods + intl + packaging) / qty: NaN;
 var singleEach = (isFinite(price) && isFinite(qty) && qty >= 1)? price / qty: NaN;
@@ -966,20 +1025,34 @@ var noteEl = els["bundle" + n + "SuggestNote"];
 var resultEl = els["bundle" + n + "Result"];
 var applyBtn = els["applyBundle" + n];
 var base = isFinite(perItemLanded)? perItemLanded * n: NaN;
-var suggest = suggestPrice(base, n, retailTarget, linepayPct, domestic);
+var suggest = suggestPrice(base, n, retailTarget, retailFeePct, domestic);
 var suggestIncluded = (suggest && isFinite(domestic))
 ? suggest.total + domestic: NaN;
+var suggestFee = !suggest ||!els.linepayOn.checked? NaN
+: retailFeeAdded? wholesaleLinepayFee(suggestIncluded, linepayPct)
+: (isFinite(suggestIncluded) && isFinite(linepayPct)
+? suggestIncluded * linepayPct / 100: NaN);
+var suggestPayable = isFinite(suggestIncluded)
+? suggestIncluded + (retailFeeAdded && isFinite(suggestFee)? suggestFee: 0)
+: NaN;
 if (suggest){
+suggest.feeAdded = retailFeeAdded;
+suggest.linepayFee = suggestFee;
+suggest.payable = suggestPayable;
 suggestEl.textContent = nt(suggest.total);
 noteEl.textContent = "平均每件 " + nt(suggest.each) + "（運費另計）" +
 (isFinite(domestic)
 ? "；含運建議總價 " + nt(suggestIncluded) + "（" + nt(suggest.total) +
 " ＋ 國內運費 " + nt(domestic) + "）"
 : "；先填第 3 步國內運費，含運建議總價才算得出來") +
-(els.linepayOn.checked? "，含 LINE Pay 手續費（以含運費應付總額計）" +
-(isFinite(suggestIncluded) && isFinite(linepayPct)
-? "，其中客人要付的手續費 " + nt(suggestIncluded * linepayPct / 100): "")
-: "，不含 LINE Pay（開關已關）") +
+(!els.linepayOn.checked? "，不含 LINE Pay（開關已關）"
+: retailFeeAdded
+? "，LINE Pay 手續費完全外加" +
+(isFinite(suggestFee)? " " + nt(suggestFee) +
+"（客人另外付，不含在建議價裡、不扣你的淨利），客人應付總額 " + nt(suggestPayable)
+: "（先填國內運費，外加金額才算得出來）")
+: "，含 LINE Pay 手續費內含（以含運費應付總額計）" +
+(isFinite(suggestFee)? "，其中手續費 " + nt(suggestFee): "")) +
 "；已進位到十位數，淨利率約 " + pctFmt(suggest.actualMargin) + "。";
 applyBtn.disabled = false;
 if (!bundleDirty[n]) input.value = suggest.total;
@@ -987,14 +1060,15 @@ if (!bundleDirty[n]) input.value = suggest.total;
 suggestEl.textContent = "—";
 noteEl.textContent = !isFinite(retailTarget) || retailTarget < 0
 ? "填想賺的利潤 %，這裡就會反推多件建議價（運費另計與含運兩種）。"
-: isFinite(linepayPct) && retailTarget + linepayPct >= 100
+: isFinite(retailFeePct) && retailTarget + retailFeePct >= 100
 ? "利潤 % 加 LINE Pay 手續費 % 要小於 100，才算得出建議價。"
-: "先把商品價格、國際運費和國內運費填完整，才算得出建議價（手續費以含運費應付總額計）。";
+: "先把商品價格、國際運費和國內運費填完整，才算得出建議價。";
 applyBtn.disabled = true;
 }
 var finalPrice = num(input);
 var entry = {n:n, suggest:suggest, suggestIncluded:suggestIncluded,
-final:finalPrice, base:base, shipping:domestic,
+final:finalPrice, base:base, shipping:domestic, feeAdded:retailFeeAdded,
+feeBase:NaN, linepayFee:NaN,
 payable:NaN, includedTotal:NaN, profit:NaN, margin:NaN,
 profitIncluded:NaN, marginIncluded:NaN, avg:NaN, avgIncluded:NaN, saving:NaN};
 if (!isFinite(base) ||!isFinite(linepayPct)){
@@ -1002,25 +1076,41 @@ resultEl.textContent = "先把上面的商品成本和國際運費填完整，�
 } else if (!isFinite(finalPrice) || finalPrice <= 0){
 resultEl.textContent = "填你定的 " + n + " 件優惠價（運費另計），這裡就會算含運總價和淨利。";
 } else {
-entry.profit = (isFinite(domestic) || linepayPct === 0)
+entry.feeBase = isFinite(domestic)? finalPrice + domestic: NaN;
+entry.linepayFee = !els.linepayOn.checked? 0
+: retailFeeAdded? wholesaleLinepayFee(entry.feeBase, linepayPct)
+: (isFinite(entry.feeBase)? entry.feeBase * linepayPct / 100: NaN);
+entry.profit = retailFeeAdded
+? finalPrice - base
+: (isFinite(domestic) || linepayPct === 0)
 ? finalPrice - base - (finalPrice + (isFinite(domestic)? domestic: 0)) * linepayPct / 100
 : NaN;
 entry.margin = entry.profit / finalPrice * 100;
 entry.avg = finalPrice / n;
-entry.payable = isFinite(domestic)? finalPrice + domestic: NaN;
-entry.includedTotal = entry.payable;
+entry.includedTotal = entry.feeBase;
+entry.payable = isFinite(entry.feeBase)
+? entry.feeBase + (retailFeeAdded && isFinite(entry.linepayFee)? entry.linepayFee: 0)
+: NaN;
 entry.avgIncluded = isFinite(entry.includedTotal)? entry.includedTotal / n: NaN;
 if (isFinite(entry.includedTotal)){
-entry.profitIncluded = entry.includedTotal - base - domestic -
+entry.profitIncluded = retailFeeAdded
+? entry.includedTotal - base - domestic
+: entry.includedTotal - base - domestic -
 entry.includedTotal * linepayPct / 100;
 entry.marginIncluded = entry.profitIncluded / entry.includedTotal * 100;
-entry.linepayFee = entry.includedTotal * linepayPct / 100;
 }
 /* 省多少用客人實際付的總額比（同一基準）：單買 n 件一單寄出，
    單件運費另計時單買總額加一次國內運費、含運時不加，
-   再跟多入組合應付總額（含運總價）比。 */
-entry.saving = isFinite(singleEach) && isFinite(entry.payable)
-? singleEach * n + (retailSeparate && isFinite(domestic)? domestic: 0) - entry.payable
+   手續費外加時單買也要加外加手續費，再跟多入組合應付總額比。 */
+var singleBaseTotal = isFinite(singleEach)
+? singleEach * n + (retailSeparate && isFinite(domestic)? domestic: 0)
+: NaN;
+var singlePayableTotal = isFinite(singleBaseTotal)
+? singleBaseTotal + (retailFeeAdded
+? wholesaleLinepayFee(singleBaseTotal, linepayPct): 0)
+: NaN;
+entry.saving = isFinite(singlePayableTotal) && isFinite(entry.payable)
+? singlePayableTotal - entry.payable
 : NaN;
 var saveText = "";
 if (isFinite(entry.saving)){
@@ -1038,31 +1128,44 @@ return v < 0
 : '<span class="b-profit">淨利 ' + nt(v) + "</span>";
 }
 if (isFinite(domestic)){
+var feeRow = !els.linepayOn.checked
+? "LINE Pay 手續費：開關已關，未計手續費<br>"
+: retailFeeAdded
+? "LINE Pay 手續費外加 " + nt(entry.linepayFee) +
+"（單獨一列，客人另外付，不扣你的淨利、一毛都不吸收；外加金額＝（優惠價＋運費）" +
+nt(entry.feeBase) + " × " + pctFmt(linepayPct) + " ÷（1－" + pctFmt(linepayPct) + "））<br>"
+: "LINE Pay 手續費內含 " + nt(entry.linepayFee) +
+"（單獨一列，已含在應付總額裡，不另外再加；" + pctFmt(linepayPct) +
+" × 應付總額 " + nt(entry.payable) + "，含運費）<br>";
 resultEl.innerHTML =
 '<div class="bundle-dual">' +
 '<div class="dual-box"><div class="dual-label">運費另計報法</div>' +
 '<div class="dual-price">' + nt(finalPrice) + " ＋ 運費 " + nt(domestic) +
+(retailFeeAdded? " ＋ 手續費外加 " + nt(entry.linepayFee): "") +
 " ＝ " + nt(entry.payable) + "</div>" +
 '<div class="dual-note">平均每件 ' + nt(entry.avg) + "（運費另計）</div></div>" +
 '<div class="dual-box dual-included"><div class="dual-label">含運報法</div>' +
-'<div class="dual-price">含運總價 ' + nt(entry.includedTotal) + "</div>" +
+'<div class="dual-price">含運總價 ' + nt(entry.includedTotal) +
+(retailFeeAdded? " ＋ 手續費外加 " + nt(entry.linepayFee) +
+" ＝ 應付 " + nt(entry.payable): "") + "</div>" +
 '<div class="dual-note">平均每件 ' + nt(entry.avgIncluded) + "（含運）</div></div>" +
 "</div>" +
 "兩種報法客人應付都是 " + nt(entry.payable) + saveText + "<br>" +
-(els.linepayOn.checked
-? "客人要付的 LINE Pay 手續費 " + nt(entry.linepayFee) +
-"（已含在應付總額裡，不另外再加；" + pctFmt(linepayPct) +
-" × 應付總額 " + nt(entry.payable) + "，含運費）<br>"
-: "LINE Pay 開關已關，未計手續費<br>") +
+feeRow +
 "運費另計收款：" + profitSpan(entry.profit) +
 "，淨利率 " + pctFmt(entry.margin) + "<br>" +
 "含運總價收款：" + profitSpan(entry.profitIncluded) +
 "，淨利率 " + pctFmt(entry.marginIncluded) +
-"（手續費都以應付總額計，兩種報法淨利相同）";
+(retailFeeAdded
+? "（手續費完全外加、不扣淨利，兩種報法淨利相同）"
+: els.linepayOn.checked
+? "（手續費內含、以應付總額計，兩種報法淨利相同）"
+: "（LINE Pay 開關已關，兩種報法淨利相同）");
 } else {
 resultEl.innerHTML = "平均每件 " + nt(entry.avg) + "（運費另計）" +
 "，先填第 3 步國內運費，含運總價和客人應付才算得出來" +
-(els.linepayOn.checked? "（手續費以含運費應付總額計，淨利也要等運費填好才算得出來）": "") +
+(els.linepayOn.checked &&!retailFeeAdded
+? "（手續費內含、以含運費應付總額計，淨利也要等運費填好才算得出來）": "") +
 saveText +
 (isFinite(entry.profit)
 ? "<br>運費另計收款：" + profitSpan(entry.profit) +
@@ -1252,6 +1355,8 @@ err = "請把商品價格、國際運費、國內運費、LINE Pay 手續費 % �
 err = "數量至少 1 件。";
 } else if (price <= 0){
 err = "售價要大於 0 才能算淨利率。";
+} else if (els.linepayOn.checked && linepayPct >= 100){
+err = "LINE Pay 手續費 % 要小於 100，完全外加才算得出來。";
 }
 if (err){
 els.errBox.textContent = err;
@@ -1269,10 +1374,15 @@ return;
 }
 els.errBox.className = "err";
 
-var payableTotal = retailSeparate? price + domestic: price;
-var linepayFee = payableTotal * linepayPct / 100;
+var feeBaseTotal = retailSeparate? price + domestic: price;
+var linepayFee = retailFeeAdded
+? wholesaleLinepayFee(feeBaseTotal, linepayPct)
+: feeBaseTotal * linepayPct / 100;
+var payableTotal = feeBaseTotal + (retailFeeAdded? linepayFee: 0);
+/* 手續費外加時由客人另外付，不進總成本、不扣淨利；
+   內含時才扣進總成本。 */
 var totalCost = goods + intl + packaging +
-(retailSeparate? 0: domestic) + linepayFee;
+(retailSeparate? 0: domestic) + (retailFeeAdded? 0: linepayFee);
 var profit = price - totalCost;
 var margin = profit / price * 100;
 
@@ -1298,11 +1408,15 @@ priceMode === "each"
 (retailSeparate? "運費另計": "含運費")
 : "這一單總價，" + (retailSeparate? "運費另計": "含運費"),
 nt(price));
-if (retailSeparate){
 rows += row("客人應付總額",
-"售價 ＋ 國內運費另計 " + nt(domestic),
-nt(price + domestic), "subtotal-row");
-}
+retailFeeAdded
+? (retailSeparate
+? "售價 ＋ 國內運費另計 " + nt(domestic) + " ＋ LINE Pay 手續費外加 " + nt(linepayFee)
+: "售價（含運費）＋ LINE Pay 手續費外加 " + nt(linepayFee))
+: (retailSeparate
+? "售價 ＋ 國內運費另計 " + nt(domestic)
+: "售價（已含運費）"),
+nt(payableTotal), "subtotal-row");
 rows += row("商品台幣成本",
 goodsFormula(foreign, multiplier, rate, qty),
 "− " + nt(goods));
@@ -1323,9 +1437,18 @@ rows += row(packaging > 0? "廠商成本＋國際運費＋包材費用": "廠商
 nt(goods + intl + packaging), "subtotal-row");
 rows += row("國內運費",
 deliveryLabel() + (homeFloorApplied? "（填 " + nt(domesticRaw) + "，以最少 120 計）": "") +
-(retailSeparate? "，運費另計（客人另外付，運費本身不扣淨利" + (els.linepayOn.checked? "，手續費以含運費應付總額計": "") + "）": "，已含在售價裡"),
+(retailSeparate? "，運費另計（客人另外付，不扣你的淨利）": "，已含在售價裡"),
 retailSeparate? "另計 " + nt(domestic): "− " + nt(domestic));
-rows += row("LINE Pay 手續費（客人要付）", els.linepayOn.checked? "已含在客人應付總額裡，不另外再加：" + pctFmt(linepayPct) + " × 客人應付總額 " + nt(payableTotal) + "（含運費）": "開關已關，零售未計入", els.linepayOn.checked? "− " + nt(linepayFee): "未計入");
+rows += row(retailFeeAdded? "LINE Pay 手續費外加（客人另外付）": "LINE Pay 手續費內含",
+!els.linepayOn.checked? "開關已關，零售未計入"
+: retailFeeAdded
+? "單獨一列，完全外加，不扣你的淨利、一毛都不吸收：外加金額＝（售價＋運費）" +
+nt(feeBaseTotal) + " × " + pctFmt(linepayPct) + " ÷（1－" + pctFmt(linepayPct) +
+"），應付總額 × " + pctFmt(linepayPct) + " 正好等於外加金額"
+: "單獨一列，已含在客人應付總額裡，不另外再加：" + pctFmt(linepayPct) +
+" × 客人應付總額 " + nt(payableTotal) + "（含運費）",
+!els.linepayOn.checked? "未計入"
+: retailFeeAdded? "+ " + nt(linepayFee): "− " + nt(linepayFee));
 rows += row("總成本", "", nt(totalCost), "total-row");
 rows += row("淨利", "佔售價 " + pctFmt(margin), nt(profit),
 profit < 0? "loss-row": "profit-row");
@@ -1337,8 +1460,9 @@ qty:qty, foreign:foreign, multiplier:multiplier, rate:rate, goods:goods, intl:in
 vendorIntl:goods + intl + packaging, packaging:packaging,
 packagingInput:packagingInput, packagingMode:packagingMode,
 totalWeightKg:totalWeightKg, domestic:domestic,
-shippingSeparate:retailSeparate,
-payable:retailSeparate? price + domestic: price,
+shippingSeparate:retailSeparate, feeAdded:retailFeeAdded,
+feeBase:feeBaseTotal,
+payable:payableTotal,
 linepayPct:linepayPct,
 linepayFee:linepayFee, price:price, totalCost:totalCost,
 profit:profit, margin:margin
@@ -1491,6 +1615,16 @@ flashApply(els.applyRetailSuggest, "已帶入 ✓");
 /* 第 3 步開關只切換買 1 組／單件零售的運費算法，不動多入組合
    已定的運費另計優惠價（多入組合永遠同時顯示兩種報法）。 */
 els.shippingSeparateOn.addEventListener("change", render);
+els.retailLinepaySeg.addEventListener("click", function(e){
+var btn = e.target.closest("button[data-mode]");
+if (!btn) return;
+retailLinepayMode = btn.getAttribute("data-mode");
+var btns = els.retailLinepaySeg.querySelectorAll("button");
+for (var i = 0; i < btns.length; i++){
+btns[i].setAttribute("aria-pressed", btns[i] === btn? "true": "false");
+}
+render();
+});
 [2, 3].forEach(function(n){
 els["bundle" + n + "Price"].addEventListener("input", function(){
 bundleDirty[n] = true;
@@ -1532,6 +1666,12 @@ els.bundle2Price.value = ""; els.bundle3Price.value = "";
 bundleDirty[2] = false; bundleDirty[3] = false;
 els.shippingSeparateOn.checked = true;
 els.linepayOn.checked = true;
+retailLinepayMode = "included";
+var retailFeeBtns = els.retailLinepaySeg.querySelectorAll("button");
+for (var rfi = 0; rfi < retailFeeBtns.length; rfi++){
+retailFeeBtns[rfi].setAttribute("aria-pressed",
+retailFeeBtns[rfi].getAttribute("data-mode") === "included"? "true": "false");
+}
 els.wholesaleQty.value = ""; els.wholesalePrice.value = "";
 els.wholesaleFee.value = 120; wholesaleShipMode = "separate";
 syncWholesaleShipUI();
@@ -1558,9 +1698,9 @@ var lines = [];
 lines.push("" + els.name.value.trim());
 if (r){
 lines.push("售價：" + nt(r.price) + (r.qty > 1? "（" + fmt(r.qty) + " 件）": "") +
-(r.shippingSeparate
-? "（運費另計，客人應付總額 " + nt(r.payable) + "）"
-: "（含運費）"));
+(r.shippingSeparate? "（運費另計）": "（含運費）") +
+"／客人應付總額：" + nt(r.payable) +
+(r.feeAdded? "（售價＋運費＋LINE Pay 手續費外加）": ""));
 lines.push("商品：" + goodsFormula(r.foreign, r.multiplier, r.rate, r.qty) +
 " = " + nt(r.goods));
 lines.push("國際運費：" + nt(r.intl) +
@@ -1574,9 +1714,15 @@ lines.push("包材費用：" + nt(r.packaging) +
 lines.push((r.packaging > 0? "廠商成本＋國際運費＋包材費用：": "廠商成本＋國際運費：") + nt(r.vendorIntl) +
 (r.qty > 1? "（平均每件 " + nt(r.vendorIntl / r.qty) + "）": ""));
 lines.push(r.shippingSeparate
-? "國內運費另計（" + deliveryLabel() + "，客人另外付，運費本身不扣淨利" + (els.linepayOn.checked? "，手續費以含運費應付總額計": "") + "）：" + nt(r.domestic)
+? "國內運費另計（" + deliveryLabel() + "，客人另外付，不扣淨利）：" + nt(r.domestic)
 : "國內運費（" + deliveryLabel() + "，已含在售價裡）：" + nt(r.domestic));
-lines.push(els.linepayOn.checked? "LINE Pay 手續費（零售客要付，已含在客人應付總額裡，不另外再加；" + pctFmt(r.linepayPct) + " × 客人應付總額 " + nt(r.payable) + "，含運費）：" + nt(r.linepayFee): "LINE Pay 手續費：開關已關，零售未計入");
+lines.push(!els.linepayOn.checked? "LINE Pay 手續費：開關已關，零售未計入"
+: r.feeAdded
+? "LINE Pay 手續費外加（單獨一列，零售客另外付，不扣淨利、一毛都不吸收；外加金額＝（售價＋運費）" +
+nt(r.feeBase) + " × " + pctFmt(r.linepayPct) + " ÷（1－" + pctFmt(r.linepayPct) +
+"），應付總額 × " + pctFmt(r.linepayPct) + " 正好等於外加金額）：" + nt(r.linepayFee)
+: "LINE Pay 手續費內含（單獨一列，已含在客人應付總額裡，不另外再加；" +
+pctFmt(r.linepayPct) + " × 客人應付總額 " + nt(r.payable) + "，含運費）：" + nt(r.linepayFee));
 lines.push("總成本：" + nt(r.totalCost));
 lines.push("淨利：" + nt(r.profit) + "（淨利率 " + pctFmt(r.margin) + "）");
 }
@@ -1584,15 +1730,19 @@ if (lastRetailSuggest){
 var rs = lastRetailSuggest;
 lines.push("建議參考售價：" + nt(rs.total) +
 (rs.qty > 1? "（每件 " + nt(rs.each) + " × " + fmt(rs.qty) + " 件）": "") +
+"（目標利潤 " + pctFmt(rs.targetPct) +
 (rs.shippingSeparate
-? "（目標利潤 " + pctFmt(rs.targetPct) + "，運費另計" +
-(isFinite(rs.shipping)? " " + nt(rs.shipping) +
-"，客人應付總額 " + nt(rs.payable): "") +
-(els.linepayOn.checked? "，含 LINE Pay 手續費（以應付總額計）": "，不含 LINE Pay（開關已關）") +
-"，最終售價自己決定）"
-: "（目標利潤 " + pctFmt(rs.targetPct) + "，含國內運費" +
-(els.linepayOn.checked? "與 LINE Pay 手續費（以應付總額計）": "，不含 LINE Pay（開關已關）") +
-"，最終售價自己決定）"));
+? "，運費另計" + (isFinite(rs.shipping)? " " + nt(rs.shipping): "")
+: "，含國內運費") +
+(!els.linepayOn.checked? "，不含 LINE Pay（開關已關）"
+: rs.feeAdded
+? "，LINE Pay 手續費完全外加" +
+(isFinite(rs.linepayFee)? " " + nt(rs.linepayFee) +
+"（客人另外付，不含在建議價裡、不扣淨利）": "")
+: "，含 LINE Pay 手續費內含（以應付總額計）" +
+(isFinite(rs.linepayFee)? "，其中手續費 " + nt(rs.linepayFee): "")) +
+(isFinite(rs.payable)? "，客人應付總額 " + nt(rs.payable): "") +
+"，最終售價自己決定）");
 }
 if (hasBundle){
 lines.push("");
@@ -1601,15 +1751,24 @@ lastBundles.forEach(function(b){
 if (!isFinite(b.final) || b.final <= 0 ||!isFinite(b.profit)) return;
 lines.push(b.n + " 件運費另計：" + nt(b.final) +
 (isFinite(b.shipping)
-? " ＋ 國內運費 " + nt(b.shipping) + " ＝ 客人應付 " + nt(b.payable)
+? " ＋ 國內運費 " + nt(b.shipping) +
+(b.feeAdded && els.linepayOn.checked
+? " ＋ LINE Pay 手續費外加 " + nt(b.linepayFee): "") +
+" ＝ 客人應付 " + nt(b.payable)
 : "（國內運費另計）") +
 "（平均每件 " + nt(b.avg) + "）");
 if (isFinite(b.includedTotal)){
 lines.push(b.n + " 件含運總價：" + nt(b.includedTotal) +
-"（平均每件 " + nt(b.avgIncluded) + "，與運費另計應付相同）");
+"（平均每件 " + nt(b.avgIncluded) +
+(b.feeAdded && els.linepayOn.checked
+? "，再加手續費外加後客人應付 " + nt(b.payable)
+: "，與運費另計應付相同") + "）");
 }
 if (els.linepayOn.checked && isFinite(b.linepayFee)){
-lines.push(b.n + " 件 LINE Pay 手續費（客人要付，已含在應付總額裡，不另外再加）：" +
+lines.push(b.feeAdded
+? b.n + " 件 LINE Pay 手續費外加（單獨一列，客人另外付，不扣淨利、一毛都不吸收）：" +
+nt(b.linepayFee)
+: b.n + " 件 LINE Pay 手續費內含（單獨一列，已含在應付總額裡，不另外再加）：" +
 nt(b.linepayFee));
 }
 lines.push(b.n + " 件淨利：運費另計收款 " + nt(b.profit) +
@@ -1617,7 +1776,11 @@ lines.push(b.n + " 件淨利：運費另計收款 " + nt(b.profit) +
 (isFinite(b.profitIncluded)
 ? "／含運總價收款 " + nt(b.profitIncluded) +
 "（淨利率 " + pctFmt(b.marginIncluded) +
-(els.linepayOn.checked? "，手續費以應付總額計，兩種報法淨利相同": "，LINE Pay 開關已關") + "）"
+(b.feeAdded && els.linepayOn.checked
+? "，手續費完全外加、不扣淨利，兩種報法淨利相同"
+: els.linepayOn.checked
+? "，手續費內含、以應付總額計，兩種報法淨利相同"
+: "，LINE Pay 開關已關") + "）"
 : "") +
 (isFinite(b.saving) && b.saving > 0
 ? "；比單買省 " + nt(b.saving) + "（以客人應付總額比）": ""));
